@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordinance tracker</title>
+<meta name="description" content="A cypherpunk canon and a small language model named Brok, going onto Bitcoin as inscriptions. Watch each piece land.">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ordinance">
+<meta property="og:title" content="Ordinance tracker">
+<meta property="og:description" content="A cypherpunk canon and a small language model named Brok, going onto Bitcoin as inscriptions. Watch each piece land.">
+<meta property="og:url" content="https://brok.agenc.ag/">
+<meta property="og:image" content="https://brok.agenc.ag/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/tracker.css">
+</head>
+<body data-phase="loading" data-ticks="0">
+<header>
+  <div class="rule" aria-hidden="true"><span>████████████████████████████████████████</span><span>▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</span><span>▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒</span><span>░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</span></div>
+  <div class="band">
+<pre class="ansi" role="img" aria-label="AgenC"><span class="l1">    ___                    ______</span>
+<span class="l2">   /   | ____ ____  ____  / ____/</span>
+<span class="l3">  / /| |/ __ `/ _ \/ __ \/ /</span>
+<span class="l4"> / ___ / /_/ /  __/ / / / /___</span>
+<span class="l5">/_/  |_\__, /\___/_/ /_/\____/</span>
+<span class="l6">      /____/</span></pre>
+    <div class="title">
+      <div class="name"><h1 class="mark">ORDINANCE</h1><span class="tag">tracker</span></div>
+      <div class="chain" id="chain">Asking for the newest block</div>
+    </div>
+  </div>
+  <div class="rule back" aria-hidden="true"><span>████████████████████████████████████████</span><span>▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</span><span>▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒</span><span>░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</span></div>
+  <div class="nfo">
+    <div class="col">
+      <div class="hr"><span>--[ <b>AgenC</b> ]</span><span class="dash" aria-hidden="true">----------------------------------------------------------------------------------------------------------------------------------------------------------------</span></div>
+<pre>  <span class="k">release</span> <span class="d">........</span> ordinance / brok<span id="rel"></span>
+  <span class="k">made by</span> <span class="d">........</span> Tetsuo (Snowcra5h)
+                   Boob Lazar
+  <span class="k">contact</span> <span class="d">........</span> <a href="https://x.com/tetsuoai" target="_blank" rel="noopener noreferrer">x.com/tetsuoai</a></pre>
+    </div>
+    <div class="col">
+      <div class="hr"><span>--[ <b>shouts</b> ]</span><span class="dash" aria-hidden="true">----------------------------------------------------------------------------------------------------------------------------------------------------------------</span></div>
+      <div id="shouts"><span class="n">J.P. Picard,</span> <span class="n">paranoidream,</span> <span class="n">wil michael,</span> <span class="n">Alex Utopia,</span> <span class="n">Perogi,</span> <span class="n">L.Y.N,</span> <span class="n">Stoned Ape,</span> <span class="n">PsyopAnime,</span> <span class="n">NIK,</span> <span class="n">33,</span> <span class="n">vittorio,</span> <span class="n">Fantasm Lister,</span> <span class="n">kon,</span> <span class="n">Falcon Ortiz,</span> <span class="n">alternate adrian,</span> <span class="n">Prashant,</span> <span class="n">abaddon,</span> <span class="n">lalo,</span> <span class="n">MarcoDotIO,</span> <span class="n">piet,</span> <span class="n">Ivan Flugelman / VVSVS,</span> <span class="n">bone,</span> <span class="n">tenso,</span> <span class="n">Alps,</span> <span class="n">tama,</span> <span class="n">Lacey,</span> <span class="n">Grok,</span> <span class="n">SI-01,</span> <span class="n">E,</span> <span class="n">Elias,</span> <span class="n">Beans,</span> <span class="n">Rafa Schwinger,</span> <span class="n">abdul,</span> <span class="n">The Patriot Brief,</span> <span class="n">Wade Noam Sayen,</span> <span class="n">TreeLikeRain</span></div>
+    </div>
+    <div class="hr end" aria-hidden="true"><span class="dash">----------------------------------------------------------------------------------------------------------------------------------------------------------------</span></div>
+  </div>
+</header>
+<main>
+  <p class="lede">A cypherpunk canon and a small language model named Brok, packaged as <span id="n-lede">65</span> Bitcoin inscriptions: the texts, the model, its spec, a C runner, the training code, the tests, and one page that loads it all from the chain and runs the model in your browser. This page shows each inscription land.</p>
+
+  <section class="panel status" aria-label="Progress">
+    <div class="hero">
+      <div class="count"><span class="big" id="n-done">0</span><span class="of">of <span id="n-all">65</span></span></div>
+      <div class="count-label">pieces in a Bitcoin block</div>
+    </div>
+    <div class="phase">
+      <p class="phase-title" id="phase-title" role="status">Loading the list of pieces</p>
+      <p class="phase-text" id="phase-text"></p>
+      <p class="phase-links" id="phase-links"></p>
+    </div>
+    <div class="meter" id="meter" role="progressbar" aria-label="Bytes in a Bitcoin block" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><div class="fill" id="meter-fill"></div></div>
+    <div class="meter-label"><span id="bytes-done">0</span> of <span id="bytes-all">0</span> bytes in a Bitcoin block</div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-grid">
+    <h2 id="h-grid">The <span id="n-grid">65</span> pieces</h2>
+    <ul class="legend" aria-label="What a box means">
+      <li><span class="key s-none"></span>not sent <b id="c-none">0</b></li>
+      <li><span class="key s-wait"></span>sent, waiting for a block <b id="c-wait">0</b></li>
+      <li><span class="key s-done"></span>in a block <b id="c-done">0</b></li>
+    </ul>
+    <div id="groups"></div>
+    <div class="detail" id="detail" aria-live="polite">Pick a box to see what it holds and where it sits on the chain.</div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-how">
+    <h2 id="h-how">How it goes on</h2>
+    <ol class="how">
+      <li>One transaction splits the funds into one coin for each piece.</li>
+      <li>Each piece goes out as two transactions. The first commits to the bytes, the second reveals them.</li>
+      <li>A box fills when a block holds the second transaction. From then on the piece has an inscription ID and anyone can fetch it.</li>
+      <li>The last two pieces are the manifest, which lists the SHA-256 of every other piece, and the page, which fetches the pieces, checks each hash and runs the model.</li>
+    </ol>
+  </section>
+
+  <section class="panel" aria-labelledby="h-list">
+    <h2 id="h-list">Every piece, in the order it is sent</h2>
+    <div class="tablewrap">
+      <table role="table">
+        <thead role="rowgroup"><tr role="row"><th class="num n" scope="col" role="columnheader">#</th><th scope="col" role="columnheader">Piece</th><th class="num" scope="col" role="columnheader">Bytes</th><th scope="col" role="columnheader">State</th></tr></thead>
+        <tbody id="rows" role="rowgroup"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Chain data comes from mempool.space, or from blockstream.info when that fails. Your browser asks them directly. Inscription links open ordinals.com.</p>
+  <div class="hr eof"><span>--[ <b>EOF</b> ]</span><span class="dash" aria-hidden="true">----------------------------------------------------------------------------------------------------------------------------------------------------------------</span></div>
+</footer>
+<div id="hint" role="tooltip" hidden></div>
+<noscript><p class="noscript">This page reads the chain with JavaScript. Turn it on to see the pieces land.</p></noscript>
+<script src="/tracker.js" defer></script>
+</body>
+</html>

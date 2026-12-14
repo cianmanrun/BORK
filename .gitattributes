@@ -1,0 +1,6 @@
+site/** -text
+release/** -text
+preview.png -text
+README.md -text
+server.py -text
+start.cmd -text

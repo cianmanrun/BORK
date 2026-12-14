@@ -1,0 +1,43 @@
+ORDINANCE
+
+An ordinance is a law handed down by an authority.
+
+They want to ban open-source language models. So we're putting weights on
+the blockchain.
+
+In 1993 Eric Hughes wrote: "We know that software can't be destroyed and
+that a widely dispersed system can't be shut down."
+
+Brok is a language model trained on the cypherpunk texts. The model, the
+texts and the code to train and run it are inscribed on Bitcoin, and every
+archival node stores a copy.
+
+Donations for a larger model:
+
+    bc1qvxxr42stzjm3skzwuwg5hkrkq6ds78sk9fp6wy
+
+--[ AgenC ]----------------------------------------------------------------
+
+      ___                    ______
+     /   | ____ ____  ____  / ____/
+    / /| |/ __ `/ _ \/ __ \/ /
+   / ___ / /_/ /  __/ / / / /___
+  /_/  |_\__, /\___/_/ /_/\____/
+        /____/
+
+  release ........ ordinance / brok v0.1
+  made by ........ Tetsuo (Snowcra5h)
+                   Boob Lazar
+  contact ........ x.com/tetsuoai
+  date ........... 2026/12
+
+--[ shouts ]---------------------------------------------------------------
+
+  J.P. Picard, paranoidream, wil michael, Alex Utopia, Perogi, L.Y.N,
+  Stoned Ape, PsyopAnime, NIK, 33, vittorio, Fantasm Lister, kon,
+  Falcon Ortiz, alternate adrian, Prashant, abaddon, lalo, MarcoDotIO,
+  piet, Ivan Flugelman / VVSVS, bone, tenso, Alps, tama, Lacey, Grok,
+  SI-01, E, Elias, Beans, Rafa Schwinger, abdul, The Patriot Brief,
+  Wade Noam Sayen, TreeLikeRain
+
+--[ EOF ]------------------------------------------------------------------

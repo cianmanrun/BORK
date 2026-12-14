@@ -1,0 +1,275 @@
+ORDINANCE SPEC, VERSION 2
+=========================
+
+Ordinance is a set of Bitcoin inscriptions: a canon of cypherpunk texts, a small
+language model trained on them, this spec, a reference runner in C, the training
+code, the tests, a signed statement, a manifest that ties them together, and an
+HTML page that runs it all in a browser. The manifest names the model. This file
+tells you how to read and run every part with no software beyond a Bitcoin node
+and a C compiler. Every number in a file is little-endian.
+
+
+1. FINDING THE PARTS
+
+An inscription ID has the form <txid>i<n>: the nth inscription revealed in the
+transaction <txid>. Every Ordinance part sits in its own transaction, so n is 0.
+
+Ask a Bitcoin node for the transaction (getrawtransaction <txid> 1). The witness
+of its first input holds three items: a signature, a script and a control block.
+The script reads:
+
+    <32-byte key> OP_CHECKSIG
+    OP_FALSE OP_IF
+        push "ord"
+        push 0x01   push <content type>
+        OP_0
+        <data push> <data push> ...
+    OP_ENDIF
+
+In script bytes, 0x00 is OP_FALSE and OP_0, 0x63 is OP_IF, 0x68 is OP_ENDIF and
+0xac is OP_CHECKSIG. A byte n from 0x01 to 0x4b pushes the n bytes after it.
+0x4c pushes N bytes, where N is the one byte after it; 0x4d does the same with a
+two-byte N and 0x4e with a four-byte N. A push holds at most 520 bytes. Join the
+data pushes between OP_0 and OP_ENDIF in order. That is the content.
+
+The manifest is a JSON inscription. Its "files" list gives every file's name,
+role, size in bytes and SHA-256, and its chunks in order. A chunk has the ID of
+the inscription that holds it ("id"), its size ("bytes") and its SHA-256
+("sha256"). A standard transaction carries at most about 400 KB, so a file
+larger than 395,000 bytes is cut into chunks of at most 395,000 bytes; text
+files are cut at line breaks. Join the chunks in order and check the SHA-256 of
+the result against the manifest before you use it.
+
+The page (index.html) names the manifest by inscription ID and by SHA-256, and
+checks the SHA-256 of every chunk and every file it loads.
+
+
+2. TOKENIZER: ORDT VERSION 1 (tokenizer.ordt)
+
+    bytes 0-3    "ORDT"
+    bytes 4-7    uint32 version = 1
+    bytes 8-11   uint32 M, the number of merges
+    then M pairs of uint16 (a, b)
+
+Token ids 0 to 255 are single bytes. Merge k (k = 0 to M-1) makes token 256+k,
+whose bytes are the bytes of a followed by the bytes of b; a and b are both
+less than 256+k. Token 256+M is <eot>, "end of text". It has no bytes. The
+vocabulary holds 257+M tokens.
+
+Encode: take the UTF-8 bytes of the text as a list of ids. Find the adjacent
+pair with the smallest merge index k. Replace every occurrence of that pair
+with 256+k, scanning left to right, never reusing an id in two pairs. Repeat
+until no adjacent pair has a merge.
+
+Decode: join the bytes of each token and read them as UTF-8.
+
+
+3. WEIGHTS: ORDW VERSION 2 (model.ordw)
+
+A 40-byte header:
+
+    offset  0   "ORDW"
+    offset  4   uint32 version = 2
+    offset  8   uint32 D, model width (dim)
+    offset 12   uint32 F, feed-forward width (hidden_dim)
+    offset 16   uint32 L, number of layers
+    offset 20   uint32 H, number of attention heads
+    offset 24   uint32 V, vocabulary size
+    offset 28   uint32 T, longest context in tokens (seq_len)
+    offset 32   float32 norm_eps
+    offset 36   float32 rope_theta
+
+H divides D, and D / H is even. Then the tensors, in this order, with no gaps:
+
+    tok_embedding   matrix [V, D]
+    for each layer 0 to L-1:
+        attn_norm   floats [D]
+        wq          matrix [D, D]
+        wk          matrix [D, D]
+        wv          matrix [D, D]
+        wo          matrix [D, D]
+        ffn_norm    floats [D]
+        w1          matrix [F, D]
+        w2          matrix [D, F]
+        w3          matrix [F, D]
+    final_norm      floats [D]
+
+The file ends with the last tensor.
+
+floats [n] is n float32 values.
+
+A matrix [r, c] maps c inputs to r outputs: y[i] = sum over j of W[i][j] * x[j].
+Its n = r*c values are stored in row order, W[0][0], W[0][1], and so on. Every
+value is a whole number from -127 to 127 times one step, and the file stores the
+whole numbers as symbols under a prefix code:
+
+    float32  step
+    uint32   zero, the symbol that stands for the whole number 0
+    uint32   S, the number of symbols, 1 to 255, with zero < S
+    S bytes  the code length of each symbol 0 to S-1: 0 if the matrix never
+             uses the symbol, else the number of bits in its code, 1 to 15
+    uint32   B, the number of bytes that follow
+    B bytes  the n codes, back to back
+
+Value i = (symbol i - zero) * step, worked out in float64 and rounded to float32.
+
+The codes follow from the lengths alone. List the used symbols by code length,
+shortest first, and by symbol number within one length. The first symbol's code
+is all zero bits. Each later code is the code before it plus one, with zero bits
+added at its right end when the length grows. Example: lengths 2, 1, 3, 3 for
+symbols 0 to 3 give the codes 10, 0, 110, 111.
+
+The lengths never ask for more codes than exist: the sum of 2^-length over the
+used symbols is at most 1.
+
+Codes are written first bit first, and the bits fill each byte from its highest
+bit down. Zero bits pad the last byte. To read a value, take bits one at a time
+until they match a code; no code is the start of another. B is the smallest
+number of bytes that holds the n codes.
+
+The training code (train/model.py, train/export.py) trains the model on this
+grid: a matrix's step is a fixed multiple of the root mean square of its
+weights, and the model never runs on the values between two grid points.
+
+
+4. THE MODEL
+
+A decoder-only transformer. Each head has width E = D / H. For token t at
+position p (counting from 0):
+
+    x = row t of tok_embedding
+    for each layer:
+        h = rmsnorm(x, attn_norm)
+        q = wq h,  k = wk h,  v = wv h
+        apply RoPE to q and k at position p; keep k and v for position p
+        for each head, using that head's E values of q, k and v:
+            score[s] = (q . k_s) / sqrt(E)       for every position s <= p
+            a = softmax(score)
+            out = sum over s of a[s] * v_s
+        x = x + wo out                       (out joins the H heads in order)
+        h = rmsnorm(x, ffn_norm)
+        x = x + w2 (silu(w1 h) * (w3 h))     (* multiplies element by element)
+    logits = tok_embedding rmsnorm(x, final_norm)    (V scores, one per token)
+
+    rmsnorm(x, w)[j] = w[j] * (r * x[j]),  r = 1 / sqrt(mean of x^2 + norm_eps)
+    silu(a) = a / (1 + e^-a)
+    softmax(s)[i] = e^(s[i] - max s) / sum over j of e^(s[j] - max s)
+
+RoPE rotates pairs inside each head. For i = 0, 2, 4, ... up to E-2:
+
+    f = 1 / rope_theta^(i / E),  angle = p * f
+    (x[i], x[i+1]) becomes (x[i] cos(angle) - x[i+1] sin(angle),
+                            x[i] sin(angle) + x[i+1] cos(angle))
+
+
+5. GENERATING TEXT
+
+The sequence starts with <eot>, then the prompt's tokens. To write up to N new
+tokens, a prompt keeps at most T - 1 - min(N, floor(T / 2)) tokens: a longer
+prompt loses tokens from its front. The caller chooses N; ordinance.c defaults
+to 200 and the page to 140.
+
+Run the model on each token in turn, keeping k and v for every position. After
+the last prompt token, pick the next token from the logits, add it to the
+sequence, feed it back in, and repeat. Stop when the model picks <eot>, which is
+not written and does not count; after N new tokens; or once the model has read
+T tokens, when the token it picks is the last. With T = 512 and N = 300, a long
+prompt keeps 255 tokens and the model writes 257.
+
+Repetition penalty (the runners default to 1.1; 1 turns it off): before choosing,
+take each distinct token among the last 64 tokens of the sequence, <eot> aside.
+The sequence is the leading <eot>, the prompt and the new tokens so far. Divide
+the token's score by the penalty when the score is positive; multiply it by the
+penalty otherwise. The result goes back into the logits as a float32.
+
+Greedy (temperature 0): take the highest score; on a tie, the lowest token id.
+
+Sampling: subtract the highest score from every score, divide by the
+temperature and take e to that power; divide each result by their sum. Those
+are the probabilities. Sort the tokens by probability, highest first, ties by
+lowest id. Keep the shortest run from the top whose total reaches top_p, or
+every token if none does. Draw a random number u, 0 <= u < 1: one for every
+sampled token, also when a single token is kept, and none for a greedy pick.
+Walk the kept tokens from the top, adding up their probabilities, and take the
+first token where the sum exceeds u times the total of the kept tokens; if none
+does, take the last kept token.
+
+The reference runners default to temperature 0.7 and top_p 0.9, and draw u from
+mulberry32. Its state is one uint32, set to the seed (a uint32, default 42), and
+every step below wraps at 32 bits:
+
+    state = state + 0x6D2B79F5
+    t = state
+    t = (t xor (t >> 15)) * (t or 1)
+    t = t xor (t + (t xor (t >> 7)) * (t or 61))
+    u = (t xor (t >> 14)) / 2^32
+
+
+6. ARITHMETIC CONTRACT
+
+Any arithmetic that is close enough runs the model. This contract exists so that
+two runners can be compared token for token and score for score.
+
+The reference runners (ordinance.c and the page's engine) keep every vector in
+float32. They work out every sum, product, quotient, exponent, power, sine,
+cosine and square root in float64, and round to float32 once, when they store a
+value into a vector. Sums add their terms in index order, starting from zero.
+No multiply is fused with an add.
+
+These are the vectors, each stored in float32 as soon as it is worked out: x, h,
+q, k and v (RoPE reads q and k as stored and stores the turned pairs back),
+score, a, out, wo out, w1 h, w3 h, silu(w1 h) * (w3 h) as one vector, w2 times
+that vector, and the logits. Every other number stays in float64: r, f, the
+angle, its sine and cosine, sqrt(E), silu(w1 h) before the multiply, and every
+sum until it is stored.
+
+Three steps where the order shows:
+
+    rmsnorm   r = 1 / sqrt(S / D + norm_eps), where S is the sum of x[j]^2 and
+              norm_eps is the header's float32 value. Then w[j] * (r * x[j]).
+    softmax   Store e^(score[s] - max score) in a[s], in float32. Add up the
+              stored values. Divide each stored value by that sum and store
+              the result in a[s].
+    x + ...   Store wo out, then add it to x. The same for the w2 product.
+
+In the sampler, the temperature, top_p and the penalty are float64 and the
+probabilities stay in float64. Their sum adds them in token order. The total of
+the kept tokens adds them in sorted order.
+
+Two runners that keep these rules and share a math library give the same scores
+bit for bit. Two math libraries can differ in the last bit of e^x, x^y, sine or
+cosine, and that can flip a token when two scores sit very close. Addition,
+multiplication, division and square root give one answer everywhere.
+
+To check a runner, the manifest's model entry has a "check": for one prompt, the
+new token ids the reference runners write, greedy and sampled, and the SHA-256
+of the logits after <eot> and the prompt (V float32 values, little-endian).
+
+
+7. THE CANON
+
+UTF-8 text files. Each starts with Title, Author, Date and Source lines, then
+one blank line, then the text. Two files carry a fifth header line, a Note: the
+Bitcoin white paper and Hashcash were published as PDF, and their files are
+plain-text editions with the formulas set in ASCII and the figures described in
+brackets. The white paper's PDF sits on the Bitcoin chain itself.
+
+The page searches the canon (BM25 over paragraphs) and shows the best passages
+beside every answer. It also checks the model's text against the canon: a
+sentence of six words or more that appears word for word, ignoring case and
+punctuation, counts as a canon quote. Every other sentence counts as unverified
+model text. The canon is the record. The model is a guide to it.
+
+
+8. PROVENANCE
+
+The manifest records where the training data came from, the SHA-256 of the
+token streams the model saw, the training settings and losses, and the inscribed
+training code. Anyone can retrain from the same canon and compare.
+
+
+9. FUNDING
+
+The manifest's "donate" entry holds a Bitcoin address. Coins sent to it pay to
+inscribe a bigger model. The statement (MANIFESTO.txt) names the same address.
+It is given as text only, so a reader can compare the two by eye.

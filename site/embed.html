@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://brok.agenc.ag/">
+<title>Ordinance tracker, live</title>
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/embed.css">
+</head>
+<body data-phase="loading" data-ticks="0" data-painted="0" data-sound="ready" data-voices="0" data-picked="">
+<div id="tube">
+<canvas id="crt" width="384" height="384" role="application" aria-label="Ordinance tracker" aria-describedby="keys" tabindex="0"></canvas>
+<input id="q" type="text" maxlength="120" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Ask Brok: a question, or the start of a sentence" hidden>
+<a id="go" href="https://brok.agenc.ag/" target="_blank" rel="noopener noreferrer" aria-label="Open the tracker"></a>
+</div>
+<p id="keys" class="hid">Click a piece to pick it and hear its note. The arrow keys move from piece to piece, M turns the sound on or off, Escape lets the piece go. Once every piece is in a block, A opens Brok, the model the pieces hold: Enter loads it, then type a question and press Enter. The bar at the bottom opens the tracker.</p>
+<p id="say" class="hid" role="status"></p>
+<pre id="mirror" class="hid" aria-hidden="true"></pre>
+<noscript><p class="plain">Ordinance tracker: a cypherpunk canon and a small language model named Brok, going onto Bitcoin as inscriptions. <a href="https://brok.agenc.ag/" target="_blank" rel="noopener noreferrer">Open the tracker</a></p></noscript>
+<script src="/embed-font.js"></script>
+<script src="/embed-root.js"></script>
+<script src="/embed.js"></script>
+<script src="/tracker.js"></script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordinance</title>
+<style>
+:root{--bg:#0b0b0b;--surf:#141414;--raise:#1c1c1c;--ink:#ececec;--ink2:#a3a3a3;--ink3:#6b6b6b;--line:#262626;--acc:#f7931a;--good:#3ccf5a;--warn:#d9a441;--bad:#e5484d}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.small{font-size:12.5px}.dim{color:var(--ink2)}.faint{color:var(--ink3)}
+a{color:var(--ink2)}a:hover{color:var(--acc)}
+header{max-width:1180px;margin:0 auto;padding:34px 28px 6px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.mark{font:700 24px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.34em;color:var(--acc)}
+.tag{color:var(--ink2)}
+.ver{margin-left:auto;color:var(--ink3)}
+main{max-width:1180px;margin:0 auto;padding:10px 28px 60px}
+section{margin-top:18px}
+h2{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:0 0 12px}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+#grid{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 10px}
+.cell{width:13px;height:13px;border-radius:3px;background:var(--raise);border:1px solid #2c2c2c;transition:background .15s}
+.cell.ok{background:var(--acc);border-color:var(--acc)}.cell.bad{background:var(--bad);border-color:var(--bad)}
+.cell.canon.ok{background:#c9c9c9;border-color:#c9c9c9}
+.row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#ask{display:flex;gap:10px}
+#q{flex:1;background:var(--raise);color:var(--ink);border:1px solid #333;border-radius:8px;padding:13px 15px;font:inherit;font-size:16px;outline:none}
+#q:focus{border-color:var(--acc)}
+button{background:var(--acc);color:#111;border:0;border-radius:8px;padding:0 22px;font-weight:600;font-size:15px;line-height:1;font-family:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.controls{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:10px 2px 0;color:var(--ink2)}
+.controls input[type=range]{width:110px;accent-color:var(--acc);vertical-align:middle}
+.controls input[type=text]{width:64px;background:var(--raise);color:var(--ink);border:1px solid #333;border-radius:6px;padding:3px 6px;font:inherit}
+.examples{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.ex{background:transparent;color:var(--ink2);border:1px solid #333;border-radius:999px;padding:5px 12px;font-size:13px;line-height:1.2;font-family:inherit;cursor:pointer}
+.ex:hover{color:var(--ink);border-color:var(--ink3)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.card .meta{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}
+.card .title{font-weight:600}
+.card .txt{white-space:pre-wrap;color:#d6d6d6}
+mark{background:rgba(247,147,26,.18);color:var(--ink);border-radius:2px;padding:0 1px}
+#gen{min-height:120px;white-space:pre-wrap;font-size:16px;line-height:1.7}
+.prompt{color:var(--ink3)}
+.q{border-left:2px solid var(--good);padding-left:6px;color:#e9ffe9}
+.u{color:var(--warn)}
+.chip{display:inline-block;font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;border-radius:4px;padding:0 5px;margin:0 2px;vertical-align:1px}
+.chip.q2{background:rgba(60,207,90,.14);color:var(--good)}
+.chip.u2{background:rgba(217,164,65,.14);color:var(--warn)}
+#legend{margin-top:12px;color:var(--ink2)}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.doc{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer}
+.doc:hover{border-color:#3a3a3a}
+.doc .t{font-weight:600;font-size:14px}.doc .a{color:var(--ink2);font-size:13px}
+#reader{white-space:pre-wrap;max-height:560px;overflow:auto;font-size:14px;line-height:1.65;color:#d8d8d8}
+footer{max-width:1180px;margin:0 auto;padding:0 28px 40px;color:var(--ink3);font-size:12px;line-height:1.7}
+.err{color:var(--bad)}
+#donate p{margin:0 0 12px;color:var(--ink2)}
+.addr{font-size:15px;word-break:break-all;-webkit-user-select:all;user-select:all;background:var(--raise);border:1px solid #333;border-radius:8px;padding:10px 12px;color:var(--acc)}
+.acts{display:flex;gap:14px;align-items:center;margin-top:10px}
+#wlead{font-size:19px;line-height:1.5;color:var(--ink)}
+#wrest p{margin:12px 0 0;color:#d6d6d6;max-width:78ch}
+#wrest pre{display:inline-block;color:var(--acc)}
+#wrest pre.crew{display:block;margin:18px 0 0;padding:0;border:0;background:none;color:var(--ink2);line-height:1.3}
+@media (max-width:700px){
+  /* the block is 75 columns wide and a phone is not: smaller type, clipped rules, and the lists flow as text */
+  #wrest pre.crew{font-size:clamp(8px,2.6vw,12.5px)}
+  #wrest pre.crew .rule{display:block;overflow:hidden}
+  #wrest pre.crew .flow{display:block;white-space:normal;padding-left:2ch}
+  #wrest pre.crew .flow span{white-space:nowrap}
+}
+pre{margin:10px 0;padding:10px 12px;background:var(--raise);border:1px solid var(--line);border-radius:8px;overflow:auto;color:#d6d6d6}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">ORDINANCE</div>
+  <div class="tag">a cypherpunk canon and a small model, read straight from Bitcoin</div>
+  <div class="ver mono small" id="ver"></div>
+</header>
+<main>
+  <section class="panel" id="why" hidden>
+    <div id="wlead"></div>
+    <div id="wrest" hidden></div>
+    <div class="acts"><a href="#" class="small" id="wmore">Read the statement</a><span class="small dim" id="wsig"></span></div>
+  </section>
+
+  <section class="panel" id="load">
+    <div class="row"><div><b>Loading from inscriptions</b> <span class="dim small">every chunk is checked against its SHA-256 before use</span></div><div class="mono small dim" id="stat">reading manifest</div></div>
+    <div id="grid"></div>
+    <div class="mono small faint" id="loadlog"></div>
+  </section>
+
+  <section id="app" hidden>
+    <div id="ask">
+      <input id="q" autocomplete="off" placeholder="Ask the canon, or start a sentence">
+      <button type="button" id="go">Ask</button>
+    </div>
+    <div class="examples" id="examples"></div>
+    <div class="controls mono small">
+      <label>temperature <input type="range" id="temp" min="0" max="1.2" step="0.1" value="0.7"> <span id="tempv">0.7</span></label>
+      <label>repeat penalty <input type="range" id="rep" min="1" max="1.5" step="0.05" value="1.1"> <span id="repv">1.1</span></label>
+      <label>length <input type="range" id="len" min="40" max="300" step="20" value="140"> <span id="lenv">140</span></label>
+      <label>seed <input type="text" id="seed" value="42"></label>
+      <span id="speed" class="faint"></span>
+    </div>
+    <div class="cols">
+      <div><h2>From the canon</h2><div id="passages"><div class="faint">The best passages for your question show here, each with the inscription it came from.</div></div></div>
+      <div><h2 id="mname">The model</h2><div class="card"><div id="gen" class="faint">The model's text shows here. Sentences found word for word in the canon turn green; everything else stays marked as unverified.</div><div id="legend" class="small"></div></div></div>
+    </div>
+    <section>
+      <h2>The canon</h2>
+      <div class="lib" id="lib"></div>
+      <div class="card" id="readercard" hidden style="margin-top:12px"><div class="meta"><span class="title" id="rtitle"></span><a href="#" id="rclose" class="small">close</a></div><div id="reader"></div></div>
+    </section>
+  </section>
+
+  <section class="panel" id="own" hidden>
+    <h2>Run it without this page</h2>
+    <div class="dim small">The reference runner is one C file with no dependencies. These buttons save the files this page read from Bitcoin, each checked against its SHA-256.</div>
+    <pre class="mono small">cc -std=c99 -O2 -ffp-contract=off -o ordinance ordinance.c -lm
+./ordinance model.ordw tokenizer.ordt "Privacy is"</pre>
+    <div class="examples" id="saves"></div>
+  </section>
+
+  <section class="panel" id="donate" hidden>
+    <h2 id="dtitle"></h2>
+    <p id="dnote"></p>
+    <div class="addr mono" id="daddr"></div>
+    <div class="acts"><button type="button" class="ex" id="dcopy">Copy address</button><a class="small" id="dlink" target="_top">Open in a wallet</a><span class="small dim" id="dheld"></span></div>
+  </section>
+</main>
+<footer class="mono" id="foot"></footer>
+<script>
+(async function () {
+  'use strict';
+  const MANIFEST_ID = 'a43cad713d9babab21955e9ccf25b4aaa72fff20673246103e31492d4709fcdci0';
+  const MANIFEST_SHA256 = '026ec7fc03f8efceb8951354d8266c0768358c54d439fbff72e75c3a568f93e9';
+  const ENGINE_ID = 'c5b5bba18aecf2a5ba019da6a212f29baafddfaee72fbaea2dcd7f268636a1dfi0';
+  const TRIES = 4;                                   // fetch attempts per inscription
+  // An explorer's inscription page shows this page in a sandboxed frame: an opaque origin where
+  // form submission, downloads and new tabs are blocked. Controls that cannot work there are left out.
+  const BOXED = self.origin === 'null';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const short = (id) => id.slice(0, 8) + '…' + id.slice(-4);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const fail = (msg) => { $('stat').innerHTML = '<span class="err">' + esc(msg) + '</span>'; document.body.dataset.state = 'error'; };
+
+  // The engine is an inscription too. A script that fails to load is asked for again.
+  for (let attempt = 0; attempt < TRIES && !window.Ordinance; attempt++) {
+    if (attempt) await sleep(500 * 2 ** attempt);
+    await new Promise((done) => {
+      const s = document.createElement('script');
+      s.src = '/content/' + ENGINE_ID;
+      s.onload = s.onerror = done;
+      document.head.append(s);
+    });
+  }
+  const O = window.Ordinance;
+  if (!O) { fail('Could not load the engine from inscription ' + ENGINE_ID + '.'); return; }
+
+  // One inscription, checked against its SHA-256 (and its length when the manifest gives one).
+  // A failed or damaged transfer is tried again; a missing inscription is not.
+  async function fetchChecked(id, sha256, bytes) {
+    let err;
+    for (let attempt = 0; attempt < TRIES; attempt++) {
+      if (attempt) await sleep(500 * 2 ** attempt);
+      try {
+        const r = await fetch('/content/' + id);
+        if (!r.ok) {
+          err = new Error('HTTP ' + r.status + ' for inscription ' + id);
+          if (r.status === 404) break;
+          continue;
+        }
+        const b = new Uint8Array(await r.arrayBuffer());
+        if ((bytes === undefined || b.length === bytes) && O.sha256(b) === sha256) return b;
+        err = new Error('inscription ' + id + ' does not match its SHA-256');
+      } catch (e) { err = e; }
+    }
+    throw err;
+  }
+
+  // A whole file: its chunks in order, then the file's own SHA-256
+  function join(f, parts) {
+    const buf = new Uint8Array(f.bytes);
+    let o = 0;
+    for (const p of parts) {
+      if (o + p.length > buf.length) throw new Error('file size mismatch: ' + f.name);
+      buf.set(p, o);
+      o += p.length;
+    }
+    if (o !== f.bytes || O.sha256(buf) !== f.sha256) throw new Error('file hash mismatch: ' + f.name);
+    return buf;
+  }
+
+  let manifest;
+  try { manifest = JSON.parse(new TextDecoder().decode(await fetchChecked(MANIFEST_ID, MANIFEST_SHA256))); }
+  catch (e) { fail('Could not read the manifest inscription ' + MANIFEST_ID + ': ' + e.message); return; }
+  $('ver').textContent = 'v' + manifest.version + ' · ' + manifest.chain;
+  // the author as a link, when the manifest names one with a plain https address; then everyone who made this
+  const au = manifest.author || {};
+  const who = /^https:\/\/[\w.\/-]+$/.test(au.url) && au.handle
+    ? '<a href="' + esc(au.url) + '" target="_blank" rel="noopener">' + esc(au.handle) + '</a>' : '';
+  const made = who + (who && au.aka ? ' (' + esc(au.aka) + ')' : '') +
+    (who && Array.isArray(au.with) ? au.with.map((n) => ' and ' + esc(n)).join('') : '');
+  const crew = who && au.crew ? esc(au.crew) : '';
+  const modelName = (manifest.model && manifest.model.name) || '';
+  if (modelName) $('mname').textContent = modelName + ' · the model';
+  showDonate(manifest.donate);
+  showStatement();
+
+  const need = manifest.files.filter((f) => f.role === 'weights' || f.role === 'tokenizer' || f.role === 'canon');
+  const cells = [];
+  for (const f of need) for (const [i, c] of f.chunks.entries()) {
+    const el = document.createElement('div');
+    el.className = 'cell' + (f.role === 'canon' ? ' canon' : '');
+    el.title = f.name + (f.chunks.length > 1 ? ' · chunk ' + (i + 1) + ' of ' + f.chunks.length : '') + '\n' + c.id;
+    $('grid').append(el);
+    cells.push({ f, c, el });
+  }
+  const t0 = performance.now(), got = new Map();
+  let done = 0, bytes = 0, failed = false;
+  const queue = cells.slice();
+  const stat = () => { $('stat').textContent = done + ' / ' + cells.length + ' inscriptions · ' + (bytes / 1e6).toFixed(1) + ' MB verified'; };
+  async function worker() {
+    while (queue.length && !failed) {
+      const cell = queue.shift();
+      let b;
+      try { b = await fetchChecked(cell.c.id, cell.c.sha256, cell.c.bytes); }
+      catch (e) { failed = true; cell.el.classList.add('bad'); throw new Error(cell.f.name + ': ' + e.message); }
+      cell.el.classList.add('ok');
+      got.set(cell.c.id, b);
+      done++; bytes += b.length; stat();
+    }
+  }
+  try { await Promise.all(Array.from({ length: 6 }, worker)); } catch (e) { fail(e.message); return; }
+
+  const files = {};
+  try { for (const f of need) files[f.name] = join(f, f.chunks.map((c) => got.get(c.id))); }
+  catch (e) { fail(e.message); return; }
+  let tok, model, canon;
+  try {
+    tok = new O.Tokenizer(files[manifest.files.find((f) => f.role === 'tokenizer').name]);
+    model = new O.Model(files[manifest.files.find((f) => f.role === 'weights').name]);
+    const docs = manifest.files.filter((f) => f.role === 'canon').map((f) => Object.assign({}, f.meta, {
+      name: f.name, text: new TextDecoder().decode(files[f.name]), inscription: f.chunks[0].id, bytes: f.bytes }));
+    canon = new O.Canon(docs);
+  } catch (e) { fail(e.message); return; }
+  const secs = ((performance.now() - t0) / 1000).toFixed(1);
+  $('stat').textContent = cells.length + ' inscriptions · ' + (bytes / 1e6).toFixed(1) + ' MB verified in ' + secs + ' s';
+  $('loadlog').textContent = (modelName || 'model') + ' · ' + model.params.toLocaleString() + ' parameters · sha256 ' + manifest.model.sha256.slice(0, 16) + '… · ' +
+    canon.docs.length + ' canon texts, ' + canon.passages.length.toLocaleString() + ' passages · tokenizer ' + tok.vocabSize + ' tokens';
+  $('app').hidden = false;
+  showSaves();
+
+  // library
+  for (const d of canon.docs) {
+    const el = document.createElement('div');
+    el.className = 'doc';
+    el.innerHTML = '<div class="t">' + esc(d.title) + '</div><div class="a">' + esc(d.author) + ' · ' + esc(d.date) + '</div><div class="mono small faint">' + (d.bytes / 1000).toFixed(1) + ' KB · ' + esc(short(d.inscription)) + '</div>';
+    el.onclick = () => { $('rtitle').textContent = d.title + ' · ' + d.author; $('reader').textContent = d.text; $('readercard').hidden = false; $('readercard').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+    $('lib').append(el);
+  }
+  $('rclose').onclick = (e) => { e.preventDefault(); $('readercard').hidden = true; };
+
+  const examples = ['What is privacy?', 'Why did Satoshi build Bitcoin?', 'Cypherpunks write code', 'How does proof-of-work stop double-spending?', 'The state will of course try to'];
+  for (const x of examples) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ex'; b.textContent = x;
+    b.onclick = () => { $('q').value = x; run(x); };
+    $('examples').append(b);
+  }
+  $('temp').oninput = () => { $('tempv').textContent = $('temp').value; };
+  $('len').oninput = () => { $('lenv').textContent = $('len').value; };
+  $('rep').oninput = () => { $('repv').textContent = (+$('rep').value).toFixed(2).replace(/0$/, ''); };
+
+  const highlight = (text, q) => {
+    const terms = (q.toLowerCase().match(/[a-z0-9]+/g) || []).filter((t) => t.length > 3);
+    let h = esc(text);
+    for (const t of terms) h = h.replace(new RegExp('\\b(' + t.replace(/[^a-z0-9]/g, '') + '[a-z]*)', 'gi'), '<mark>$1</mark>');
+    return h;
+  };
+
+  let busy = false;
+  async function run(q) {
+    q = q.trim();
+    if (!q || busy) return;
+    busy = true; $('go').disabled = true; document.body.dataset.state = 'running';
+    try { await answer(q); document.body.dataset.state = 'done'; }
+    catch (e) { $('gen').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; $('speed').textContent = ''; document.body.dataset.state = 'error'; }
+    finally { busy = false; $('go').disabled = false; }
+  }
+  async function answer(q) {
+    const hits = canon.search(q, 3);
+    $('passages').innerHTML = hits.length ? '' : '<div class="faint">No canon passage matches those words.</div>';
+    for (const h of hits) {
+      const d = h.p.doc, el = document.createElement('div');
+      el.className = 'card';
+      el.innerHTML = '<div class="meta"><span><span class="title">' + esc(d.title) + '</span> <span class="dim small">' + esc(d.author) + ', ' + esc(d.date) + '</span></span>' +
+        '<a class="mono small" href="/inscription/' + d.inscription + '" target="_blank" rel="noopener">' + esc(short(d.inscription)) + '</a></div><div class="txt">' + highlight(h.p.text, q) + '</div>';
+      $('passages').append(el);
+    }
+    // a question starts the model on the opening words of the best canon sentence for it;
+    // a sentence start runs as typed. The model continues from memory and the check below
+    // marks every sentence it can't find in the canon.
+    const question = /\?\s*$/.test(q) || /^(what|why|how|who|when|where|is|are|can|does|do)\b/i.test(q);
+    const lead = (question && canon.lead(q, hits)) || q;
+    const gen = $('gen');
+    gen.className = '';
+    gen.innerHTML = (lead !== q ? '<span class="prompt">' + esc(q) + '</span>\n\n' : '') + '<span class="prompt">' + esc(lead) + '</span><span id="out"></span>';
+    const outEl = $('out'), dec = new TextDecoder();
+    let text = '', n = 0;
+    $('speed').textContent = 'thinking…';
+    let t1 = 0;
+    await O.generate(model, tok, lead, { steps: +$('len').value, temp: +$('temp').value, topp: 0.9, rep: +$('rep').value, seed: (+$('seed').value) >>> 0 }, (id) => {
+      text += dec.decode(tok.bytes(id), { stream: true });
+      outEl.textContent = text;
+      n++;
+      if (!t1) t1 = performance.now();
+      else $('speed').textContent = ((n - 1) / ((performance.now() - t1) / 1000)).toFixed(1) + ' tokens/s';
+    });
+    // mark canon quotes over the whole sentence run, opening words included; those stay grey
+    // a source chip opens each run of quotes from one text
+    let quotes = 0, unver = 0, html = '', off = 0, last = null;
+    for (const p of canon.verify(lead + text)) {
+      const a = Math.max(0, Math.min(p.text.length, lead.length - off));
+      const inner = (a ? '<span class="prompt">' + esc(p.text.slice(0, a)) + '</span>' : '') + esc(p.text.slice(a));
+      off += p.text.length;
+      if (p.doc) { quotes++; html += (p.doc !== last ? '<span class="chip q2">' + esc(p.doc.title) + '</span>' : '') + '<span class="q">' + inner + '</span>'; last = p.doc; }
+      else if (O.norm(p.text).split(' ').length >= 6 && a < p.text.length) { unver++; html += '<span class="u">' + inner + '</span>'; last = null; }
+      else html += inner;
+    }
+    gen.innerHTML = (lead !== q ? '<span class="prompt">' + esc(q) + '</span>\n\n' : '') + html;
+    $('legend').innerHTML = '<span class="chip q2">canon quote</span> ' + quotes + ' sentence' + (quotes === 1 ? '' : 's') + ' found word for word in the canon &nbsp; <span class="chip u2">unverified</span> ' + unver + ' sentence' + (unver === 1 ? '' : 's') + ' the model wrote &nbsp; sentences under six words go unchecked &nbsp; <span class="prompt">grey</span> ' + (lead !== q ? 'opening words taken from the best passage' : 'your words');
+  }
+  // No <form>: an explorer shows this page in a sandboxed frame, and that frame blocks form submission.
+  $('go').onclick = () => run($('q').value);
+  $('q').onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); run($('q').value); } };
+
+  // Save a file this page has checked: from memory, or from its inscriptions
+  function showSaves() {
+    if (BOXED) {
+      const id = location.pathname.split('/').pop(), note = document.createElement('div');
+      note.className = 'dim small';
+      note.textContent = 'This preview frame blocks downloads. To save the files, open the page on its own' +
+        (/^[0-9a-f]{64}i\d+$/.test(id) ? ': /content/' + id : '.');
+      $('saves').append(note);
+      return;
+    }
+    for (const role of ['reference-runner', 'spec', 'weights', 'tokenizer']) {
+      const f = manifest.files.find((x) => x.role === role);
+      if (!f) continue;
+      const name = f.name.split('/').pop(), b = document.createElement('button');
+      b.type = 'button'; b.className = 'ex'; b.textContent = name + ' · ' + (f.bytes / 1000).toFixed(f.bytes < 1e5 ? 1 : 0) + ' KB';
+      b.title = f.chunks.map((c) => c.id).join('\n');
+      b.onclick = async () => {
+        b.disabled = true;
+        try {
+          const parts = [];
+          if (!files[f.name]) for (const c of f.chunks) parts.push(await fetchChecked(c.id, c.sha256, c.bytes));
+          const data = files[f.name] || join(f, parts);
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([data], { type: 'application/octet-stream' }));
+          a.download = name;
+          document.body.append(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+        } catch (e) { b.textContent = name + ' · ' + e.message; }
+        b.disabled = false;
+      };
+      $('saves').append(b);
+    }
+    $('own').hidden = false;
+  }
+
+  // The makers' block keeps every character it has. The markup lets a narrow screen clip the rules and flow
+  // the lists under every rule but the first as text; the first part holds a drawing and is never reflowed.
+  function crewHtml(sig) {
+    let rules = 0, out = '', list = [];
+    // an entry between two commas never breaks in two
+    const whole = (l) => esc(l).replace(/[^,\s](?:[^,]*[^,\s])?/g, '<span>$&</span>');
+    const close = () => {
+      if (list.length) out += '<span class="flow">' + list.map((l) => whole(l) + '\n').join('') + '</span>';
+      list = [];
+    };
+    for (const l of sig.split('\n')) {
+      if (/^--\[ /.test(l)) { close(); rules++; out += '<span class="rule">' + esc(l) + '\n</span>'; }
+      else if (rules > 1 && l.trim()) list.push(l);
+      else { close(); out += esc(l) + '\n'; }
+    }
+    close();
+    return out.replace(/\n(<\/span>)?$/, '$1');
+  }
+
+  // The statement: its opening lines, the rest behind a link, the makers under it
+  async function showStatement() {
+    const f = manifest.files.find((x) => x.role === 'statement');
+    if (!f) return;
+    let text;
+    try {
+      const parts = [];
+      for (const c of f.chunks) parts.push(await fetchChecked(c.id, c.sha256, c.bytes));
+      text = new TextDecoder().decode(join(f, parts));
+    } catch (e) { return; }
+    // The title comes first, then paragraphs between blank lines. The makers' block opens with a "--[" line
+    // and runs to the end; it is shown as it is written.
+    const cut = text.search(/^--\[ /m);
+    const sig = cut < 0 ? '' : text.slice(cut).trimEnd();
+    const paras = (cut < 0 ? text : text.slice(0, cut)).trim().split(/\n\s*\n/).slice(1);
+    if (!paras.length) return;
+    const flow = (p) => esc(p.replace(/\s*\n\s*/g, ' ').trim());
+    $('wlead').innerHTML = flow(paras[0]);
+    $('wrest').innerHTML = paras.slice(1).map((p) => (/^ {4}/.test(p) ? '<pre class="mono small">' + esc(p.trim()) + '</pre>' : '<p>' + flow(p) + '</p>')).join('') +
+      (sig ? '<pre class="mono small crew">' + crewHtml(sig) + '</pre>' : '');
+    $('wsig').innerHTML = made + (crew ? ' · ' + crew : '');
+    $('wmore').onclick = (e) => {
+      e.preventDefault();
+      $('wrest').hidden = !$('wrest').hidden;
+      $('wmore').textContent = $('wrest').hidden ? 'Read the statement' : 'Close';
+    };
+    $('why').hidden = false;
+  }
+
+  // The donation address from the manifest, as text a reader can check by eye (SPEC.txt section 9)
+  function showDonate(d) {
+    if (!d || !/^(bc1|tb1|bcrt1|[123mn])[0-9A-Za-z]{20,90}$/.test(d.address)) return;
+    $('dtitle').textContent = d.title || 'Donate';
+    $('dnote').textContent = d.note || '';
+    $('daddr').textContent = d.address;
+    // target="_top": a link that loaded "bitcoin:" into a frame would blank the frame
+    if (BOXED) $('dlink').remove(); else $('dlink').href = 'bitcoin:' + d.address;
+    $('dheld').innerHTML = who ? 'Held by ' + who : '';
+    $('dcopy').onclick = async () => {
+      try { await navigator.clipboard.writeText(d.address); $('dcopy').textContent = 'Copied'; }
+      catch (e) { getSelection().selectAllChildren($('daddr')); $('dcopy').textContent = 'Selected: press Ctrl+C'; }
+    };
+    $('donate').hidden = false;
+  }
+
+  const f = (id) => esc(short(id));
+  $('foot').innerHTML = 'Everything on this page came from Bitcoin inscriptions on ' + esc(manifest.chain) + '. Manifest ' + f(MANIFEST_ID) +
+    '. ' + esc(manifest.about) +
+    (made ? ' Made by ' + made + '.' + (crew ? ' ' + crew + '.' : '') : '');
+  document.body.dataset.state = 'ready';
+  const m = location.hash.match(/[#&]q=([^&]+)/);
+  if (m) {
+    let q = '';
+    try { q = decodeURIComponent(m[1]); } catch (e) { q = ''; }
+    if (q) { $('q').value = q; run(q); }
+  }
+})();
+</script>
+</body>
+</html>

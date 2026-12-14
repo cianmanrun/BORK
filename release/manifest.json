@@ -1,0 +1,984 @@
+{
+ "name": "Ordinance",
+ "version": "0.1",
+ "chain": "mainnet",
+ "about": "Proof of concept. Brok is a 15.7M-parameter language model pre-trained on FineWeb-Edu and fine-tuned on a starter canon of cypherpunk texts, stored on Bitcoin with the canon, its spec, a C reference runner, the training code and the tests. The canon is the record; the model is a guide to it. Check every model sentence against the canon.",
+ "author": {
+  "handle": "Tetsuo",
+  "aka": "Snowcra5h",
+  "url": "https://x.com/tetsuoai",
+  "with": [
+   "Boob Lazar"
+  ],
+  "crew": "AgenC"
+ },
+ "statement": "MANIFESTO.txt",
+ "entry": "index.html, the page that loads this manifest",
+ "donate": {
+  "address": "bc1qvxxr42stzjm3skzwuwg5hkrkq6ds78sk9fp6wy",
+  "title": "Fund a bigger model",
+  "note": "This model is small because every byte on Bitcoin costs sats. Coins sent to this address pay to inscribe a bigger one, trained on a wider canon."
+ },
+ "model": {
+  "name": "Brok",
+  "file": "model.ordw",
+  "format": "ORDW v2 (SPEC.txt section 3)",
+  "params": 15735168,
+  "config": {
+   "dim": 384,
+   "n_layers": 8,
+   "n_heads": 6,
+   "hidden_dim": 1024,
+   "vocab_size": 4096,
+   "seq_len": 512,
+   "norm_eps": 1e-05,
+   "rope_theta": 10000.0,
+   "quant_step": 0.4
+  },
+  "bytes": 6744952,
+  "sha256": "be6284721005b36fa6b1def3ec5d01be7970b796ea76d8350bb59357356df5a7",
+  "bits_per_weight": 3.417,
+  "tokenizer": "tokenizer.ordt, ORDT v1 (SPEC.txt section 2)",
+  "quality": {
+   "model_sha256": "be6284721005b36fa6b1def3ec5d01be7970b796ea76d8350bb59357356df5a7",
+   "model_bytes": 6744952,
+   "val_loss": 3.0946,
+   "canon_loss": 0.0635,
+   "sentence_start_loss": 0.0234,
+   "recall": "459/523",
+   "recall_share": 0.8776,
+   "recall_by_text": {
+    "whitepaper": "22/24",
+    "satoshi-announce": "10/12",
+    "satoshi-v0.1": "16/16",
+    "satoshi-p2pf": "24/24",
+    "hughes": "23/24",
+    "may": "18/19",
+    "barlow": "23/24",
+    "zimmermann": "23/24",
+    "b-money": "24/24",
+    "hashcash": "22/24",
+    "bit-gold": "22/24",
+    "finney": "24/24",
+    "cyphernomicon": "208/260"
+   },
+   "recall_rule": "first 5 words of a canon sentence in, next 8 words out exactly, greedy",
+   "test": "tests/quality.py"
+  },
+  "questions": {
+   "model_sha256": "be6284721005b36fa6b1def3ec5d01be7970b796ea76d8350bb59357356df5a7",
+   "questions": 24,
+   "seeds": 8,
+   "answers_scored": 192,
+   "started_on_a_canon_sentence": 24,
+   "canon_quote_sentences": 986,
+   "unverified_sentences": 114,
+   "quote_share_of_checked_sentences": 0.8964,
+   "quote_share_of_words": 0.8383,
+   "test": "tests/questions.js"
+  },
+  "check": {
+   "prompt": "Privacy is",
+   "greedy": {
+    "temperature": 0,
+    "penalty": 1,
+    "ids": [
+     2415,
+     321,
+     348,
+     1527,
+     3819,
+     282,
+     261,
+     4063,
+     1706,
+     46,
+     368,
+     977,
+     2096,
+     309,
+     420,
+     881,
+     260,
+     99,
+     684,
+     32,
+     328,
+     2582,
+     2358,
+     309
+    ]
+   },
+   "sampled": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "penalty": 1.1,
+    "seed": 42,
+    "ids": [
+     2415,
+     321,
+     348,
+     1527,
+     3819,
+     282,
+     261,
+     4063,
+     1706,
+     46,
+     368,
+     977,
+     2096,
+     309,
+     420,
+     881,
+     260,
+     99,
+     684,
+     32,
+     328,
+     2582,
+     2358,
+     309
+    ]
+   },
+   "logits_sha256": "8c04f37f3de9a04fb7ab1973d6254bac53f34603b50220a55681a2ae8a8fa39c",
+   "note": "what ordinance.c and the page's engine both give: up to 24 new token ids, and the SHA-256 of the scores after <eot> and the prompt as little-endian float32 (SPEC.txt section 6)",
+   "test": "tests/crosscheck.py"
+  }
+ },
+ "training": {
+  "pretrain_data": {
+   "dataset": "HuggingFaceFW/fineweb-edu (ODC-By 1.0)",
+   "file": "sample/10BT/000_00000.parquet",
+   "file_sha256": "b1ba7b2ce4cb5ea6ef42dca40263eabb85f37700d01693a68e9b30a31d78e871",
+   "docs": 466944,
+   "docs_note": "first documents in file order; the first 2334 are validation",
+   "train_tokens": 631222814,
+   "train_tokens_sha256": "61d148c95dab6a9407eee90cb26c11af8b74e77ad94ad7265976ed133568231b",
+   "val_tokens": 3290476,
+   "val_tokens_sha256": "b8c416eb8fdc03da0376b7c77f5fb2edecb47b1143233b9da229340ed44cedbb"
+  },
+  "canon_data": {
+   "tokens": 330280,
+   "tokens_sha256": "ea0081a18dc7d6856e8f6bc82ef02779685031065779f79017300015a1944401",
+   "note": "canon texts with hard line wraps joined (train/build_canon.py)",
+   "sentence_start_rows": 8858,
+   "sentence_start_rows_sha256": "6e548cf69e42234bd7c352c4db952814fc79b1608ddaec12e2b244830227d246",
+   "sentence_start_note": "<eot> + a canon sentence's bare first word + the canon tokens after it, 513 per row (train/canon_starts.py)"
+  },
+  "tokenizer": "byte-level BPE, 3,839 merges, trained on ~40 MB of the pre-training docs plus the canon three times",
+  "quantization": "every run trains on the grid the file stores: each matrix's step is quant_step times its root mean square, weights round to whole steps on the way in, gradients pass straight through",
+  "pretrain": [
+   {
+    "steps": 18310,
+    "batch": "128 x 512 tokens",
+    "lr": 0.002,
+    "min_lr": 0.0002,
+    "warmup": 500,
+    "quant_step": 0.4,
+    "final_train_loss": 3.0084,
+    "final_val_loss": 3.0217,
+    "final_canon_loss": 3.8579,
+    "seed": 1337
+   },
+   {
+    "steps": 18310,
+    "batch": "128 x 512 tokens",
+    "lr": 0.001,
+    "min_lr": 0.0001,
+    "warmup": 200,
+    "quant_step": 0.4,
+    "final_train_loss": 2.893,
+    "final_val_loss": 2.9575,
+    "final_canon_loss": 3.7967,
+    "seed": 2718
+   }
+  ],
+  "pretrain_note": "each entry is one cosine cycle over FineWeb-Edu; a later cycle starts from the weights of the one before",
+  "finetune": {
+   "steps": 6000,
+   "batch": "64 x 512 tokens",
+   "lr": 0.0005,
+   "min_lr": 5e-05,
+   "warmup": 50,
+   "quant_step": 0.4,
+   "final_train_loss": 0.7905,
+   "final_val_loss": 3.1145,
+   "final_canon_loss": 0.0609,
+   "seed": 1337,
+   "canon_frac": 0.25,
+   "sentence_start_frac": 0.5,
+   "final_sentence_start_loss": 0.0235,
+   "batch_mix": "each batch: canon_frac canon windows, sentence_start_frac sentence-start rows, the rest FineWeb-Edu"
+  },
+  "code": "train/*.py in this manifest"
+ },
+ "files": [
+  {
+   "name": "model.ordw",
+   "role": "weights",
+   "bytes": 6744952,
+   "sha256": "be6284721005b36fa6b1def3ec5d01be7970b796ea76d8350bb59357356df5a7",
+   "chunks": [
+    {
+     "bytes": 395000,
+     "sha256": "41064eb5e1aa5afc55d9a50f376bf1eb713d9ab945af1a6b7c81629a9035ebe7",
+     "id": "d87c549655005e584bfecd2a658b6e09f11c37eeb7a2d3fc27abd7e21f27f86ei0"
+    },
+    {
+     "bytes": 395000,
+     "sha256": "1e7bc4917c7e8ab2ef5c7fdfbd31890eb70e533f2e7809b2e939cb406584ca0e",
+     "id": "224113e561bcf53763a5bb465ce835b122dff8595875aecb9f5ea52ff92542fei0"
+    },
+    {
+     "bytes": 395000,
+     "sha256": "fa5c4741dda792f34099da3cb6f9b79fb28e38fe33505bc434234535acb162db",
+     "id": "68571950664790856ee72b7a93294720c2ce00d0cd1c4bf954a249196b435658i0"
+    },
+    {
+     "bytes": 395000,
+     "sha256": "8a55d95063b054c0c03a60a50d4468de4483752628d5f1dab928d86dff191bca",
+     "id": "22960067edc897fe5aec18dc423a443e4b450ab53f6db76b3e26d2fcfaa285b2i0"
+    },
+    {
+     "bytes": 395000,
+     "sha256": "42d04f61c696d32db99f188021645709eb8d60b2049abfdf89bf91ff3bf794b1",
+     "id": "54c5dd64933ec2d8d7afdfce372da76f0e61c7b66a432ea156b5fde5aa11666ci0"
+    },
+    {
+     "bytes": 395000,
+     "sha256": "0030b3a0082b7b68a50e217c92272779acf4b21721dd1ab0e2219230a9e2e313",
+     "id": "0fca119d5d2cd4fe365d057cf2c2c6f9cc309a8da5d9e61862f0104258535aa7i0"
+    },
+    {
+     "bytes": 395000,
+     "sha256": "4e924c47ec44d1683b1bcf29147af3b4652b4ad2ab3e3ddb9b1dc58c51a1ecf4",
+     "id": "ef0761407edd27e89c7a6ab5eb2072a423be2c4a9b5d8a54a147a274f449c6f2i0"
+    },
+    {
+     "bytes": 395000,
+     "sha256": "b86adb3fb1e0a9bd0ac2ea2e9591a79a8cef74f75c93dad3db10ce62891c4ea2",
+     "id": "0bdde684450d17c553bb5d3b1685260eb8d589126cba05b62e16f8a14fccacf2i0"
+    },
+    {
+     "bytes": 395000,
+     "sha256": "770d0a091597420194f9cdf1ec8bf72add6c91dac74cf88efc43f21d6fdfba7b",
+     "id": "e9d69868d804a33ec02f0f520496f7dfe98e1d902ce5171878a51af069dcca6ei0"
+    },
+    {
+     "bytes": 395000,
+     "sha256": "97ac5043deb6186ef34a402fb645be260f31fa69a0b86eb4b9804746bff49419",
+     "id": "05bc024f0b894c4fd888c7aa0e5125502d3e1605906b7fbb6bbd8c23978479d4i0"
+    },
+    {
+     "bytes": 395000,
+     "sha256": "42c95d25550a16c2a07a26714b47ead5908ea9c3ffe5072aac1f417804f18de7",
+     "id": "2f3104b7d3daba22949c9a9bf1c817d8ba10b7b1c7a517bf7ab989fceeaeb76fi0"
+    },
+    {
+     "bytes": 395000,
+     "sha256": "736c1d51d71639b07e1b5e33a1972fc9de555fb45f85600238fe50af4383b687",
+     "id": "b361b8b34f857f7fb12d58f41912a13ca8eb8653b7ca4f752caaf4de418c7b26i0"
+    },
+    {
+     "bytes": 395000,
+     "sha256": "b0c5a0eac962cb6e86853c8600ba27dba5af81fa5016d2acbf7a2d895c24f2fd",
+     "id": "6a0cd5b598da6e91cccd8a5ee995fe8d261a38df4af5d17453528ac8c6c01aaci0"
+    },
+    {
+     "bytes": 395000,
+     "sha256": "3b6b7fb01059f6d8c7f3ab6abfa112f20da05ef80597b55003e09ce1872af077",
+     "id": "67bf77e7359ea770b33ef89f903e29a98cb136e32c63b74c55ec00c5c7f4894ei0"
+    },
+    {
+     "bytes": 395000,
+     "sha256": "dfdf807714881f56b781d547a7dc8fafff42b0df2333086e611c658519a16a5b",
+     "id": "c4a505d1be44255378718c27b78a2ec7133c8779f0a3a372e0dd76670bcd206bi0"
+    },
+    {
+     "bytes": 395000,
+     "sha256": "42c78406be25b4ae7f239c4beb477346f642c1dfc869b9386d055cd7fec580e3",
+     "id": "07296541b4f066eaa1f8351c090a525cbfea26ed266c7e1b787c352f84b187e1i0"
+    },
+    {
+     "bytes": 395000,
+     "sha256": "7e325588a8a298469efad4bfd4e835eefde1e1ff5d69dabe48a49a7b666f2dc0",
+     "id": "45c0c53857b4196daa751ba5190fdd03163dfafb819356d411f47393e6299b97i0"
+    },
+    {
+     "bytes": 29952,
+     "sha256": "c832a908313e13ba71361dae57b63aeb3675643a9859f923f8a6b7f60e5db083",
+     "id": "4c1a0cf0bc3f07a43053166700c13063e1b5cef9a4fc3beecec3a6d24355994ei0"
+    }
+   ]
+  },
+  {
+   "name": "tokenizer.ordt",
+   "role": "tokenizer",
+   "bytes": 15368,
+   "sha256": "2b526c707f6f4168b445f35c396147efa230b5e63db94d92acbd7805cec5146a",
+   "chunks": [
+    {
+     "bytes": 15368,
+     "sha256": "2b526c707f6f4168b445f35c396147efa230b5e63db94d92acbd7805cec5146a",
+     "id": "d28cbcb6a14aa4b2cf61bd3bf3378aff658d55bb5f5005089f1656a0a104054di0"
+    }
+   ]
+  },
+  {
+   "name": "canon/genesis.txt",
+   "role": "canon",
+   "bytes": 251,
+   "sha256": "f1cb588af002c8a68cc52701f9ed6db8733fa0981fb07df97cb6cdefc7eaf22a",
+   "chunks": [
+    {
+     "bytes": 251,
+     "sha256": "f1cb588af002c8a68cc52701f9ed6db8733fa0981fb07df97cb6cdefc7eaf22a",
+     "id": "a2863f386da97365f17ad66820f0b876070f71f12f1c77ebab7210922b057a07i0"
+    }
+   ],
+   "meta": {
+    "id": "genesis",
+    "title": "The genesis block message",
+    "author": "Satoshi Nakamoto",
+    "date": "2009-01-03",
+    "source": "Bitcoin block 0, coinbase of tx 4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b"
+   }
+  },
+  {
+   "name": "canon/whitepaper.txt",
+   "role": "canon",
+   "bytes": 22087,
+   "sha256": "de5aa9ba08da2afb4016931acb5b907ccdac73a09ddb2ded1b7312f5ba52b1cc",
+   "chunks": [
+    {
+     "bytes": 22087,
+     "sha256": "de5aa9ba08da2afb4016931acb5b907ccdac73a09ddb2ded1b7312f5ba52b1cc",
+     "id": "3a5892bb817e8a3ebf63fb2215131210b876372e85065f24c6e6aa3c916623c5i0"
+    }
+   ],
+   "meta": {
+    "id": "whitepaper",
+    "title": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+    "author": "Satoshi Nakamoto",
+    "date": "2008-10-31",
+    "source": "PDF embedded in Bitcoin block 230,009, tx 54e48e5f5c656b26c3bca14a8c95aa583d07ebe84dde3b7dd4a78f4e4186e713 (sha256 b1674191a88ec5cdd733e4240a81803105dc412d6c6708d53ab94fc248f4f553)"
+   }
+  },
+  {
+   "name": "canon/satoshi-announce.txt",
+   "role": "canon",
+   "bytes": 1848,
+   "sha256": "8cf323408b37a0537f40ef145d600f86376d7288a8b7305489152da5d64772c2",
+   "chunks": [
+    {
+     "bytes": 1848,
+     "sha256": "8cf323408b37a0537f40ef145d600f86376d7288a8b7305489152da5d64772c2",
+     "id": "cd3069ca5e2e35e507f5af5e02b9a3b8a07e443cb39a763fed83ccd052208d03i0"
+    }
+   ],
+   "meta": {
+    "id": "satoshi-announce",
+    "title": "Bitcoin P2P e-cash paper",
+    "author": "Satoshi Nakamoto",
+    "date": "2008-10-31",
+    "source": "https://satoshi.nakamotoinstitute.org/emails/cryptography/1/"
+   }
+  },
+  {
+   "name": "canon/satoshi-v0.1.txt",
+   "role": "canon",
+   "bytes": 2664,
+   "sha256": "5747f020cfe5cc47c9c912d984391ca05da08263da2097c6d0c9edb03a4e72df",
+   "chunks": [
+    {
+     "bytes": 2664,
+     "sha256": "5747f020cfe5cc47c9c912d984391ca05da08263da2097c6d0c9edb03a4e72df",
+     "id": "96faa2014ccf87fa394bc64c27f4544944e829e19344d0f6cd17531ccde05fc6i0"
+    }
+   ],
+   "meta": {
+    "id": "satoshi-v0.1",
+    "title": "Bitcoin v0.1 released",
+    "author": "Satoshi Nakamoto",
+    "date": "2009-01-08",
+    "source": "https://satoshi.nakamotoinstitute.org/emails/cryptography/16/"
+   }
+  },
+  {
+   "name": "canon/satoshi-p2pf.txt",
+   "role": "canon",
+   "bytes": 3269,
+   "sha256": "e6b4cbca1173c85ab6c9657fdc6bac1cf9ca11b7865faf307db6259852202e5e",
+   "chunks": [
+    {
+     "bytes": 3269,
+     "sha256": "e6b4cbca1173c85ab6c9657fdc6bac1cf9ca11b7865faf307db6259852202e5e",
+     "id": "06067a805cd6302cb20e0a25be52a9ac1098b542d9eef43d7d57c93a839c3d15i0"
+    }
+   ],
+   "meta": {
+    "id": "satoshi-p2pf",
+    "title": "Bitcoin open source implementation of P2P currency",
+    "author": "Satoshi Nakamoto",
+    "date": "2009-02-11",
+    "source": "https://satoshi.nakamotoinstitute.org/posts/p2pfoundation/1/"
+   }
+  },
+  {
+   "name": "canon/hughes.txt",
+   "role": "canon",
+   "bytes": 5280,
+   "sha256": "295838aa492e87c9d74ec791c54a02d562211a2a09649c5e061a33ac508ea891",
+   "chunks": [
+    {
+     "bytes": 5280,
+     "sha256": "295838aa492e87c9d74ec791c54a02d562211a2a09649c5e061a33ac508ea891",
+     "id": "be3308b5deb2a88b9f2bebf2d9593e33be72ceb5b8028237a8319a480d1e81cdi0"
+    }
+   ],
+   "meta": {
+    "id": "hughes",
+    "title": "A Cypherpunk's Manifesto",
+    "author": "Eric Hughes",
+    "date": "1993-03-09",
+    "source": "https://www.activism.net/cypherpunk/manifesto.html"
+   }
+  },
+  {
+   "name": "canon/may.txt",
+   "role": "canon",
+   "bytes": 4979,
+   "sha256": "0b5ccf1a2914738494feb6448cd290dbc1b06c408b600d488936b8c8994b806a",
+   "chunks": [
+    {
+     "bytes": 4979,
+     "sha256": "0b5ccf1a2914738494feb6448cd290dbc1b06c408b600d488936b8c8994b806a",
+     "id": "1305fe63a5df2c567afa6ea540be55d2375c2a6cd375c06c63e75570a6b57462i0"
+    }
+   ],
+   "meta": {
+    "id": "may",
+    "title": "The Crypto Anarchist Manifesto",
+    "author": "Timothy C. May",
+    "date": "1988 (posted 1992-11-22)",
+    "source": "https://www.activism.net/cypherpunk/crypto-anarchy.html"
+   }
+  },
+  {
+   "name": "canon/barlow.txt",
+   "role": "canon",
+   "bytes": 5171,
+   "sha256": "fe4a8c4d2da14b0361672c96a0729d88367157637375e37e0c6b39200f48f8ad",
+   "chunks": [
+    {
+     "bytes": 5171,
+     "sha256": "fe4a8c4d2da14b0361672c96a0729d88367157637375e37e0c6b39200f48f8ad",
+     "id": "d1981b7a1725d78b92a052f8934d0b8f19dfd9c1da32d05b453ea26c8c5134e8i0"
+    }
+   ],
+   "meta": {
+    "id": "barlow",
+    "title": "A Declaration of the Independence of Cyberspace",
+    "author": "John Perry Barlow",
+    "date": "1996-02-08",
+    "source": "https://www.eff.org/cyberspace-independence"
+   }
+  },
+  {
+   "name": "canon/zimmermann.txt",
+   "role": "canon",
+   "bytes": 12196,
+   "sha256": "2f52d5cfe83124a4fa6309d46d9bababd838cb899281d4b067fb42a6db23cd17",
+   "chunks": [
+    {
+     "bytes": 12196,
+     "sha256": "2f52d5cfe83124a4fa6309d46d9bababd838cb899281d4b067fb42a6db23cd17",
+     "id": "eda5fd2b0ba73131ab32b847a3ff208d4ce42058829d331be58226a50bf4c095i0"
+    }
+   ],
+   "meta": {
+    "id": "zimmermann",
+    "title": "Why I Wrote PGP",
+    "author": "Philip Zimmermann",
+    "date": "1991 (updated 1999)",
+    "source": "https://www.philzimmermann.com/EN/essays/WhyIWrotePGP.html"
+   }
+  },
+  {
+   "name": "canon/b-money.txt",
+   "role": "canon",
+   "bytes": 8394,
+   "sha256": "c23a2142c3926255f4cf00afe648529bb57ec57f0e0607b197a9c7e46911ae94",
+   "chunks": [
+    {
+     "bytes": 8394,
+     "sha256": "c23a2142c3926255f4cf00afe648529bb57ec57f0e0607b197a9c7e46911ae94",
+     "id": "dd54a3198a520ab4cfc5a85b9d5b187b19512637954776cf60fc23145e3a4685i0"
+    }
+   ],
+   "meta": {
+    "id": "b-money",
+    "title": "b-money",
+    "author": "Wei Dai",
+    "date": "1998",
+    "source": "http://www.weidai.com/bmoney.txt"
+   }
+  },
+  {
+   "name": "canon/hashcash.txt",
+   "role": "canon",
+   "bytes": 32147,
+   "sha256": "2ba8fcef0866d72f4c15d90872044e586ce886d9df92a8f0519a031e9ee87019",
+   "chunks": [
+    {
+     "bytes": 32147,
+     "sha256": "2ba8fcef0866d72f4c15d90872044e586ce886d9df92a8f0519a031e9ee87019",
+     "id": "6102aeb11d1505b26b41ee02cebb20c15efcf5cb62e08c88618b74f5dd436ab5i0"
+    }
+   ],
+   "meta": {
+    "id": "hashcash",
+    "title": "Hashcash - A Denial of Service Counter-Measure",
+    "author": "Adam Back",
+    "date": "2002-08-01",
+    "source": "http://www.hashcash.org/papers/hashcash.pdf"
+   }
+  },
+  {
+   "name": "canon/bit-gold.txt",
+   "role": "canon",
+   "bytes": 6022,
+   "sha256": "ffffacdce8f0fb3e873245b5427dcb6c3c30fc82f32d727ab0fe3a1648656b01",
+   "chunks": [
+    {
+     "bytes": 6022,
+     "sha256": "ffffacdce8f0fb3e873245b5427dcb6c3c30fc82f32d727ab0fe3a1648656b01",
+     "id": "ae142f06c0a38bc5ec7c4dd4ea79ba4706c8b0711e3f1b24e3a9afb1f117c9c4i0"
+    }
+   ],
+   "meta": {
+    "id": "bit-gold",
+    "title": "Bit gold",
+    "author": "Nick Szabo",
+    "date": "2005 (blog date 2008-12-27)",
+    "source": "https://unenumerated.blogspot.com/2005/12/bit-gold.html"
+   }
+  },
+  {
+   "name": "canon/finney.txt",
+   "role": "canon",
+   "bytes": 5479,
+   "sha256": "18de666c21f13df65fa2be9a6018c72b1e424df373bf7a16831b0bf4206a10b2",
+   "chunks": [
+    {
+     "bytes": 5479,
+     "sha256": "18de666c21f13df65fa2be9a6018c72b1e424df373bf7a16831b0bf4206a10b2",
+     "id": "177e7aeef7aed1c40b64bd2ab91e528979a6e899e3b0bf01feb8624fd1bfc8bai0"
+    }
+   ],
+   "meta": {
+    "id": "finney",
+    "title": "Bitcoin and me",
+    "author": "Hal Finney",
+    "date": "2013-03-19",
+    "source": "https://bitcointalk.org/index.php?topic=155054.0"
+   }
+  },
+  {
+   "name": "canon/cyphernomicon.txt",
+   "role": "canon",
+   "bytes": 1099780,
+   "sha256": "d094f0808a3fdebf541a6c19a7cc360eac04aeb6e4b592ceb71348599d376c5c",
+   "chunks": [
+    {
+     "bytes": 394997,
+     "sha256": "cdc12885a3d3674d55252c15b300fbe96d24da02c23760fe7ec84054a8d293ec",
+     "id": "9f57aa3f99a132c3e89efd0b321b21260984cf7320064328e4b38d33e4fb5408i0"
+    },
+    {
+     "bytes": 394952,
+     "sha256": "7236f532e2e8366e0ab62b3abff018791f335ae5daa4b5fb4d3a1545c3cda8dd",
+     "id": "db55b28a39953ca824ef4f8955c28febe3683a3cef995c3d2f4e8c757225718fi0"
+    },
+    {
+     "bytes": 309831,
+     "sha256": "5c7253780e52b122dacf0346b20cc9b2fc88da4e6218e8514cd4302bbb18ee41",
+     "id": "d091b1b7891165a86f6a1395bc814105520ce1471c87f796d03975e8b1d764bci0"
+    }
+   ],
+   "meta": {
+    "id": "cyphernomicon",
+    "title": "The Cyphernomicon",
+    "author": "Timothy C. May",
+    "date": "1994-09-10",
+    "source": "https://nakamotoinstitute.org/static/docs/cyphernomicon.txt"
+   }
+  },
+  {
+   "name": "MANIFESTO.txt",
+   "role": "statement",
+   "bytes": 1501,
+   "sha256": "32211ce24f20c2718a7df668368ed77194b97d32dfd0b069ae4b92bed3357c2e",
+   "chunks": [
+    {
+     "bytes": 1501,
+     "sha256": "32211ce24f20c2718a7df668368ed77194b97d32dfd0b069ae4b92bed3357c2e",
+     "id": "5a8c1aef8f84e742696be0ed51e056ce47577c5974adf5dfbcdd085711760812i0"
+    }
+   ]
+  },
+  {
+   "name": "SPEC.txt",
+   "role": "spec",
+   "bytes": 12460,
+   "sha256": "f5fbd8edeca02aa8a16cb155de6f787f20307712ec3482305849e3de9303c840",
+   "chunks": [
+    {
+     "bytes": 12460,
+     "sha256": "f5fbd8edeca02aa8a16cb155de6f787f20307712ec3482305849e3de9303c840",
+     "id": "38c99ba21b83ab0e148e628e27dbf7cf3431d950489a63aecd7afb99a6da1d48i0"
+    }
+   ]
+  },
+  {
+   "name": "ordinance.c",
+   "role": "reference-runner",
+   "bytes": 36667,
+   "sha256": "cbe6fc9b814927a52e03c9f894bdc67b9e6965512c849a8bbc42b70df037005a",
+   "chunks": [
+    {
+     "bytes": 36667,
+     "sha256": "cbe6fc9b814927a52e03c9f894bdc67b9e6965512c849a8bbc42b70df037005a",
+     "id": "554db05ead26ae0414d5d406d63c14d0109d9f793a18c8d0261691a70991c155i0"
+    }
+   ]
+  },
+  {
+   "name": "engine.js",
+   "role": "browser-engine",
+   "bytes": 19431,
+   "sha256": "fabeb1e42275d764f9e555172ea72a3f6b4f8e391a88b255e8ffce6d4666230a",
+   "chunks": [
+    {
+     "bytes": 19431,
+     "sha256": "fabeb1e42275d764f9e555172ea72a3f6b4f8e391a88b255e8ffce6d4666230a",
+     "id": "c5b5bba18aecf2a5ba019da6a212f29baafddfaee72fbaea2dcd7f268636a1dfi0"
+    }
+   ]
+  },
+  {
+   "name": "train/build_canon.py",
+   "role": "training-code",
+   "bytes": 9850,
+   "sha256": "4b50290e68d392631686f6fcd92882ccf45781cf5b9b2111ad3da95f59e6728c",
+   "chunks": [
+    {
+     "bytes": 9850,
+     "sha256": "4b50290e68d392631686f6fcd92882ccf45781cf5b9b2111ad3da95f59e6728c",
+     "id": "1f0bbd0d95e8bfc7ba67836049bec167b6d1e265e1e92cdb7e7b578cd9280238i0"
+    }
+   ]
+  },
+  {
+   "name": "train/bpe.py",
+   "role": "training-code",
+   "bytes": 5045,
+   "sha256": "53bfd8146ceaf70de8fe236d2eee6e5b60fd33f6fc8c49b60bec8ea4ee2da89d",
+   "chunks": [
+    {
+     "bytes": 5045,
+     "sha256": "53bfd8146ceaf70de8fe236d2eee6e5b60fd33f6fc8c49b60bec8ea4ee2da89d",
+     "id": "d2244e5d7829a40595b95ed24e83ed89e52ffe01b33a4e9b5f474921d372112ci0"
+    }
+   ]
+  },
+  {
+   "name": "train/prepare_data.py",
+   "role": "training-code",
+   "bytes": 3056,
+   "sha256": "644e2d7afa0863200f26a2889731060415e1fea15f21cadeb0474794888d8dc9",
+   "chunks": [
+    {
+     "bytes": 3056,
+     "sha256": "644e2d7afa0863200f26a2889731060415e1fea15f21cadeb0474794888d8dc9",
+     "id": "f64e7ee94d050b90ab272ccfb4a68061b66b3cb0fd2cf48e853e92f54a1e80d7i0"
+    }
+   ]
+  },
+  {
+   "name": "train/canon_starts.py",
+   "role": "training-code",
+   "bytes": 1870,
+   "sha256": "ea0fba4539fcf422bc0fc32a0eab11f97c57aa23231161a0fff958a710962843",
+   "chunks": [
+    {
+     "bytes": 1870,
+     "sha256": "ea0fba4539fcf422bc0fc32a0eab11f97c57aa23231161a0fff958a710962843",
+     "id": "7cc36f3c04fff503f8986854afa0165e31c9589784ec73230c0144812258eb22i0"
+    }
+   ]
+  },
+  {
+   "name": "train/model.py",
+   "role": "training-code",
+   "bytes": 5042,
+   "sha256": "18f72232d374531fae01a4a921ea171dcdeb590c8127a20c629967f367906741",
+   "chunks": [
+    {
+     "bytes": 5042,
+     "sha256": "18f72232d374531fae01a4a921ea171dcdeb590c8127a20c629967f367906741",
+     "id": "4032098c9d0897da4e29043d0c18ec9484155167f801f5ded842569ab48f8c67i0"
+    }
+   ]
+  },
+  {
+   "name": "train/train.py",
+   "role": "training-code",
+   "bytes": 5944,
+   "sha256": "822e6ad8873eaaec30e783b848b0c3d31e6cee4362218dfc7ff47222b8ff6b99",
+   "chunks": [
+    {
+     "bytes": 5944,
+     "sha256": "822e6ad8873eaaec30e783b848b0c3d31e6cee4362218dfc7ff47222b8ff6b99",
+     "id": "f04afcb696a6a63804b4c9ed10000fcf9f59d35f33a1ee84ca704f51753be51ei0"
+    }
+   ]
+  },
+  {
+   "name": "train/export.py",
+   "role": "training-code",
+   "bytes": 5619,
+   "sha256": "5a61825329623586bcde58568cd8d45540e492d60002fb16754c7b6b01a9cd83",
+   "chunks": [
+    {
+     "bytes": 5619,
+     "sha256": "5a61825329623586bcde58568cd8d45540e492d60002fb16754c7b6b01a9cd83",
+     "id": "26b29e8db1d8822f32be15d4c80b8e0f49e2a1f560834891d27d02c02648f741i0"
+    }
+   ]
+  },
+  {
+   "name": "tests/crosscheck.py",
+   "role": "tests",
+   "bytes": 12176,
+   "sha256": "f6faddc9ff6145f245c780fdc232d446a9302f4f031787f3d9ab04d90f1cf630",
+   "chunks": [
+    {
+     "bytes": 12176,
+     "sha256": "f6faddc9ff6145f245c780fdc232d446a9302f4f031787f3d9ab04d90f1cf630",
+     "id": "58d0d29d5c32d5c399b7f098bb4c42281ba68153abe7d45963bbacbc2df4fa71i0"
+    }
+   ]
+  },
+  {
+   "name": "tests/ordw.py",
+   "role": "tests",
+   "bytes": 3740,
+   "sha256": "d2fc8036ae1915c5eeb61c36b801645e57f2f5be4a7ca77387c53647d9d837cd",
+   "chunks": [
+    {
+     "bytes": 3740,
+     "sha256": "d2fc8036ae1915c5eeb61c36b801645e57f2f5be4a7ca77387c53647d9d837cd",
+     "id": "19f0ba8a2130afe0299045b917b2ab46837a93b94265489a42647b96a701330bi0"
+    }
+   ]
+  },
+  {
+   "name": "tests/parity.js",
+   "role": "tests",
+   "bytes": 2369,
+   "sha256": "fd228ebcc827ea6b6d438400d6cee9723a2ab605b45af7ba8d235c10cbcd9efa",
+   "chunks": [
+    {
+     "bytes": 2369,
+     "sha256": "fd228ebcc827ea6b6d438400d6cee9723a2ab605b45af7ba8d235c10cbcd9efa",
+     "id": "919b096ce049bb718526b816fc7c9b13060e829c04f3a61f232a1f28579c7cbdi0"
+    }
+   ]
+  },
+  {
+   "name": "tests/quality.py",
+   "role": "tests",
+   "bytes": 5340,
+   "sha256": "9a887a360735db8ac6b89cd0b570c8879ce731081d416a70cbbd88accdcb87c8",
+   "chunks": [
+    {
+     "bytes": 5340,
+     "sha256": "9a887a360735db8ac6b89cd0b570c8879ce731081d416a70cbbd88accdcb87c8",
+     "id": "a690948c534bc2f585219121aae97c6909fa2afcab4e700128a424e36f677ad1i0"
+    }
+   ]
+  },
+  {
+   "name": "tests/questions.js",
+   "role": "tests",
+   "bytes": 3664,
+   "sha256": "9e7506c71a606a3c6df97457fdb25d94906d5ae3b665787e060d6df1fa16a26d",
+   "chunks": [
+    {
+     "bytes": 3664,
+     "sha256": "9e7506c71a606a3c6df97457fdb25d94906d5ae3b665787e060d6df1fa16a26d",
+     "id": "570252ac259427aa9e5b5524e280300c2a9e80a311b4c41b5e79b00976e8df0fi0"
+    }
+   ]
+  },
+  {
+   "name": "tests/style.py",
+   "role": "tests",
+   "bytes": 3427,
+   "sha256": "7e8ba135b8820d149fd37124168d29b5800445004aec4333aefe7464a9b3edd1",
+   "chunks": [
+    {
+     "bytes": 3427,
+     "sha256": "7e8ba135b8820d149fd37124168d29b5800445004aec4333aefe7464a9b3edd1",
+     "id": "41860768747641378efad3f7e35c173bec45dd4759e6204bca00199dfe6f4165i0"
+    }
+   ]
+  },
+  {
+   "name": "tests/fuzz.py",
+   "role": "tests",
+   "bytes": 3983,
+   "sha256": "62eff8d726da77bc9e26a0a7f9d26326d889c497925d22ba9503809d1e6e2ad7",
+   "chunks": [
+    {
+     "bytes": 3983,
+     "sha256": "62eff8d726da77bc9e26a0a7f9d26326d889c497925d22ba9503809d1e6e2ad7",
+     "id": "f565adc107f80625eb08bb084313a10694cdda284d9b6481803775df4274f759i0"
+    }
+   ]
+  },
+  {
+   "name": "tests/dump_weights.c",
+   "role": "tests",
+   "bytes": 1457,
+   "sha256": "3444b5ac88afb702c196d536a503cba8e858bd0701c05218a0c36945a8620716",
+   "chunks": [
+    {
+     "bytes": 1457,
+     "sha256": "3444b5ac88afb702c196d536a503cba8e858bd0701c05218a0c36945a8620716",
+     "id": "0e4e6cd732016640409ff17733b77b6fdd022c4e46f2d420a148471a0e79920bi0"
+    }
+   ]
+  },
+  {
+   "name": "tests/dump_logits.c",
+   "role": "tests",
+   "bytes": 2078,
+   "sha256": "195277dbaaf7e2e1b4efd774c446fceaa30cd53487c8fc84c2c608c70d6740da",
+   "chunks": [
+    {
+     "bytes": 2078,
+     "sha256": "195277dbaaf7e2e1b4efd774c446fceaa30cd53487c8fc84c2c608c70d6740da",
+     "id": "dc52dc266f42a9196dd414c286b994f2f9c44a601ebf262022b7d48d785e2067i0"
+    }
+   ]
+  },
+  {
+   "name": "tests/browser.js",
+   "role": "tests",
+   "bytes": 6047,
+   "sha256": "ae0f4b21a01e2d79f984f1036609159c1fd11e800e6125b1262d241389be96e0",
+   "chunks": [
+    {
+     "bytes": 6047,
+     "sha256": "ae0f4b21a01e2d79f984f1036609159c1fd11e800e6125b1262d241389be96e0",
+     "id": "2ca9a08bf9911942f045446f206e6d19a8f6599fa131b5b9f83d7fb2fe1f57b0i0"
+    }
+   ]
+  },
+  {
+   "name": "tests/preview.js",
+   "role": "tests",
+   "bytes": 8151,
+   "sha256": "fe00765ab6145507939b1192f5f273c35e8a6e569c8e320e30951cdfd57d8b65",
+   "chunks": [
+    {
+     "bytes": 8151,
+     "sha256": "fe00765ab6145507939b1192f5f273c35e8a6e569c8e320e30951cdfd57d8b65",
+     "id": "33eb896dfbb18ad776711127a295004c9c150457b4292234f541265645d47c53i0"
+    }
+   ]
+  },
+  {
+   "name": "tests/faults.js",
+   "role": "tests",
+   "bytes": 1544,
+   "sha256": "2a4f229c16ffa54aa5a4c49aa3ef61891d54c84ece688486ccfd029bdd23f738",
+   "chunks": [
+    {
+     "bytes": 1544,
+     "sha256": "2a4f229c16ffa54aa5a4c49aa3ef61891d54c84ece688486ccfd029bdd23f738",
+     "id": "43adeb13372034e76d95964d96a154cda4a82650a9d703a47d308f4e0e1c0389i0"
+    }
+   ]
+  },
+  {
+   "name": "tests/clang-format",
+   "role": "tests",
+   "bytes": 1965,
+   "sha256": "f3524325c4f7bc07d7e8be739ff93ed8e27eeb3583ac047570a792fe38af6f34",
+   "chunks": [
+    {
+     "bytes": 1965,
+     "sha256": "f3524325c4f7bc07d7e8be739ff93ed8e27eeb3583ac047570a792fe38af6f34",
+     "id": "b962641beed6b47025bbf1af4aeccc701a39241e18e22a2df9a34d4bcf62f908i0"
+    }
+   ]
+  },
+  {
+   "name": "tools/fetch.py",
+   "role": "tools",
+   "bytes": 4818,
+   "sha256": "b7608288b94b9bdc34394abb7ac1390e2941d8dbb5e79f4fa5328e0db520cd48",
+   "chunks": [
+    {
+     "bytes": 4818,
+     "sha256": "b7608288b94b9bdc34394abb7ac1390e2941d8dbb5e79f4fa5328e0db520cd48",
+     "id": "252d691d4bec9e96cc3511445a513092b38e317aa355cc368f85ae94ef2fd567i0"
+    }
+   ]
+  },
+  {
+   "name": "tools/package.py",
+   "role": "tools",
+   "bytes": 11558,
+   "sha256": "defbe1006a4dfe1f25dd78f4f8c1e73bfad9544b292a9b1ab64e00d49257636d",
+   "chunks": [
+    {
+     "bytes": 11558,
+     "sha256": "defbe1006a4dfe1f25dd78f4f8c1e73bfad9544b292a9b1ab64e00d49257636d",
+     "id": "c031484d9ecadfb84ac8305c3f6e1df367dae012567574ba3d787ddf6e00e0a5i0"
+    }
+   ]
+  },
+  {
+   "name": "tools/deploy.py",
+   "role": "tools",
+   "bytes": 13182,
+   "sha256": "e6a06e96838e0baa6587e09f94a6ba801a0fce330ef1788e72bc299940097b54",
+   "chunks": [
+    {
+     "bytes": 13182,
+     "sha256": "e6a06e96838e0baa6587e09f94a6ba801a0fce330ef1788e72bc299940097b54",
+     "id": "52709ba2ced976ffbebfefe68890111ec2ea4eac60a8e8ae431e814d7c4256fci0"
+    }
+   ]
+  },
+  {
+   "name": "tools/fund.py",
+   "role": "tools",
+   "bytes": 7068,
+   "sha256": "7f5874c82a63c059a2b2de0e8e3b3813be8c36ccbac60cecbbcc2adc8e76b7bf",
+   "chunks": [
+    {
+     "bytes": 7068,
+     "sha256": "7f5874c82a63c059a2b2de0e8e3b3813be8c36ccbac60cecbbcc2adc8e76b7bf",
+     "id": "8a3b62446c699e75be88c3089a36ba119683c7f1068fe318c38eb5450c9433d5i0"
+    }
+   ]
+  }
+ ],
+ "deployed": "2026-12-12T10:11:53Z"
+}

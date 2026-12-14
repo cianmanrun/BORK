@@ -1,0 +1,1155 @@
+{
+ "name": "Ordinance",
+ "model": "Brok",
+ "chain": "mainnet",
+ "generated": "2026-12-12T10:35:58Z",
+ "version": "0.1",
+ "split": {
+  "txid": "261e50c5497eb87476415f689a61496ebd2b82d3dc62af356d2ecd53b716a6df",
+  "block": {
+   "h": 979797,
+   "hash": "0000000000000000000142b060e7484778746c98db801c59d5e0b356f81702ab",
+   "t": 1797070272
+  }
+ },
+ "manifest": "a43cad713d9babab21955e9ccf25b4aaa72fff20673246103e31492d4709fcdci0",
+ "page": "49044121279e75df71b733fb3755c2dcb6aa7fd7bf1d3b1933960974c95c01cbi0",
+ "total_bytes": 8224872,
+ "groups": [
+  {
+   "id": "model",
+   "title": "Model",
+   "about": "the weights and the tokenizer"
+  },
+  {
+   "id": "canon",
+   "title": "Canon",
+   "about": "the source texts, word for word"
+  },
+  {
+   "id": "code",
+   "title": "Code",
+   "about": "the spec, the C runner, the page's engine, the training code"
+  },
+  {
+   "id": "tests",
+   "title": "Tests and tools",
+   "about": "the tests, and the tools that packed and sent it"
+  },
+  {
+   "id": "front",
+   "title": "Statement, manifest, page",
+   "about": "the statement, the list of hashes, the page you open"
+  }
+ ],
+ "pieces": [
+  {
+   "key": "chunks/model.ordw.000.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 1,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 0,
+   "commit": "69720e9710c2a1c7ac250aba0093692848a9952b5bd3bc409fabf42bf25d2e7f",
+   "reveal": "d87c549655005e584bfecd2a658b6e09f11c37eeb7a2d3fc27abd7e21f27f86e",
+   "id": "d87c549655005e584bfecd2a658b6e09f11c37eeb7a2d3fc27abd7e21f27f86ei0",
+   "block": {
+    "h": 979800,
+    "hash": "000000000000000000008132d1072da178eb58b2dcb9adf9da1c60ce4734abc3",
+    "t": 1797070974
+   }
+  },
+  {
+   "key": "chunks/model.ordw.001.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 2,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 1,
+   "commit": "0dbe5cf7a8bce8ad7d4d787a43813d8443091f8c6821a4898728c4c73c2f944a",
+   "reveal": "224113e561bcf53763a5bb465ce835b122dff8595875aecb9f5ea52ff92542fe",
+   "id": "224113e561bcf53763a5bb465ce835b122dff8595875aecb9f5ea52ff92542fei0",
+   "block": {
+    "h": 979801,
+    "hash": "000000000000000000001d65bfb91131598a6cbd02002e11b956f1d1b3b551d2",
+    "t": 1797071275
+   }
+  },
+  {
+   "key": "chunks/model.ordw.002.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 3,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 2,
+   "commit": "907e3775ad08c6c4858fc0a744b16cc42c76c9eff7c62eb700e3b4f7f0198be2",
+   "reveal": "68571950664790856ee72b7a93294720c2ce00d0cd1c4bf954a249196b435658",
+   "id": "68571950664790856ee72b7a93294720c2ce00d0cd1c4bf954a249196b435658i0",
+   "block": {
+    "h": 979800,
+    "hash": "000000000000000000008132d1072da178eb58b2dcb9adf9da1c60ce4734abc3",
+    "t": 1797070974
+   }
+  },
+  {
+   "key": "chunks/model.ordw.003.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 4,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 3,
+   "commit": "064711d0217e6df1abcf405d7f446ce68f8fba438e0406c05f06491c758aeb71",
+   "reveal": "22960067edc897fe5aec18dc423a443e4b450ab53f6db76b3e26d2fcfaa285b2",
+   "id": "22960067edc897fe5aec18dc423a443e4b450ab53f6db76b3e26d2fcfaa285b2i0",
+   "block": {
+    "h": 979801,
+    "hash": "000000000000000000001d65bfb91131598a6cbd02002e11b956f1d1b3b551d2",
+    "t": 1797071275
+   }
+  },
+  {
+   "key": "chunks/model.ordw.004.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 5,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 4,
+   "commit": "da53ce58687b143d42b4c4b4766539e89f50f01006700944e4def833b986fd8b",
+   "reveal": "54c5dd64933ec2d8d7afdfce372da76f0e61c7b66a432ea156b5fde5aa11666c",
+   "id": "54c5dd64933ec2d8d7afdfce372da76f0e61c7b66a432ea156b5fde5aa11666ci0",
+   "block": {
+    "h": 979800,
+    "hash": "000000000000000000008132d1072da178eb58b2dcb9adf9da1c60ce4734abc3",
+    "t": 1797070974
+   }
+  },
+  {
+   "key": "chunks/model.ordw.005.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 6,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 5,
+   "commit": "bda25202883cc64930df6a7c04653e6e924e2c8da332daa872b5d92cddb0e0a3",
+   "reveal": "0fca119d5d2cd4fe365d057cf2c2c6f9cc309a8da5d9e61862f0104258535aa7",
+   "id": "0fca119d5d2cd4fe365d057cf2c2c6f9cc309a8da5d9e61862f0104258535aa7i0",
+   "block": {
+    "h": 979800,
+    "hash": "000000000000000000008132d1072da178eb58b2dcb9adf9da1c60ce4734abc3",
+    "t": 1797070974
+   }
+  },
+  {
+   "key": "chunks/model.ordw.006.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 7,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 6,
+   "commit": "5488322a6124d62940035dc3b549b4be1f5e02c69514a72f4c17d5044edbd574",
+   "reveal": "ef0761407edd27e89c7a6ab5eb2072a423be2c4a9b5d8a54a147a274f449c6f2",
+   "id": "ef0761407edd27e89c7a6ab5eb2072a423be2c4a9b5d8a54a147a274f449c6f2i0",
+   "block": {
+    "h": 979801,
+    "hash": "000000000000000000001d65bfb91131598a6cbd02002e11b956f1d1b3b551d2",
+    "t": 1797071275
+   }
+  },
+  {
+   "key": "chunks/model.ordw.007.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 8,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 7,
+   "commit": "d9b916dcd5b94b8fd4f5286e626c17b5eb0987407d3548d8e5e0acb8be077511",
+   "reveal": "0bdde684450d17c553bb5d3b1685260eb8d589126cba05b62e16f8a14fccacf2",
+   "id": "0bdde684450d17c553bb5d3b1685260eb8d589126cba05b62e16f8a14fccacf2i0",
+   "block": {
+    "h": 979801,
+    "hash": "000000000000000000001d65bfb91131598a6cbd02002e11b956f1d1b3b551d2",
+    "t": 1797071275
+   }
+  },
+  {
+   "key": "chunks/model.ordw.008.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 9,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 8,
+   "commit": "98e1dea73e443f644de0253d0c80730ccad5b20cce32e35f80fc8c0ec312a085",
+   "reveal": "e9d69868d804a33ec02f0f520496f7dfe98e1d902ce5171878a51af069dcca6e",
+   "id": "e9d69868d804a33ec02f0f520496f7dfe98e1d902ce5171878a51af069dcca6ei0",
+   "block": {
+    "h": 979800,
+    "hash": "000000000000000000008132d1072da178eb58b2dcb9adf9da1c60ce4734abc3",
+    "t": 1797070974
+   }
+  },
+  {
+   "key": "chunks/model.ordw.009.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 10,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 9,
+   "commit": "51ce260b2c452d56adb66cc8ee9bc3b6b42c2d230fb0215a0a165a3592c43032",
+   "reveal": "05bc024f0b894c4fd888c7aa0e5125502d3e1605906b7fbb6bbd8c23978479d4",
+   "id": "05bc024f0b894c4fd888c7aa0e5125502d3e1605906b7fbb6bbd8c23978479d4i0",
+   "block": {
+    "h": 979801,
+    "hash": "000000000000000000001d65bfb91131598a6cbd02002e11b956f1d1b3b551d2",
+    "t": 1797071275
+   }
+  },
+  {
+   "key": "chunks/model.ordw.010.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 11,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 10,
+   "commit": "03e803d7d7f3ef6a441901bfe6225ed20b163e630df67ba5d42690de43ec55b2",
+   "reveal": "2f3104b7d3daba22949c9a9bf1c817d8ba10b7b1c7a517bf7ab989fceeaeb76f",
+   "id": "2f3104b7d3daba22949c9a9bf1c817d8ba10b7b1c7a517bf7ab989fceeaeb76fi0",
+   "block": {
+    "h": 979800,
+    "hash": "000000000000000000008132d1072da178eb58b2dcb9adf9da1c60ce4734abc3",
+    "t": 1797070974
+   }
+  },
+  {
+   "key": "chunks/model.ordw.011.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 12,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 11,
+   "commit": "c68f19cf706f35a490a132f61f99de566c8b9ee69b427abefab703ed81846a9e",
+   "reveal": "b361b8b34f857f7fb12d58f41912a13ca8eb8653b7ca4f752caaf4de418c7b26",
+   "id": "b361b8b34f857f7fb12d58f41912a13ca8eb8653b7ca4f752caaf4de418c7b26i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/model.ordw.012.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 13,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 12,
+   "commit": "53ef0026ef58585a0701aba34681697401853b5c61eec542562db2dca5d3b68c",
+   "reveal": "6a0cd5b598da6e91cccd8a5ee995fe8d261a38df4af5d17453528ac8c6c01aac",
+   "id": "6a0cd5b598da6e91cccd8a5ee995fe8d261a38df4af5d17453528ac8c6c01aaci0",
+   "block": {
+    "h": 979801,
+    "hash": "000000000000000000001d65bfb91131598a6cbd02002e11b956f1d1b3b551d2",
+    "t": 1797071275
+   }
+  },
+  {
+   "key": "chunks/model.ordw.013.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 14,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 13,
+   "commit": "a88f4c81b7ad2793cdbadbbcc4d93f061c745b6017e1f570ac77cc4dc0f3ea46",
+   "reveal": "67bf77e7359ea770b33ef89f903e29a98cb136e32c63b74c55ec00c5c7f4894e",
+   "id": "67bf77e7359ea770b33ef89f903e29a98cb136e32c63b74c55ec00c5c7f4894ei0",
+   "block": {
+    "h": 979800,
+    "hash": "000000000000000000008132d1072da178eb58b2dcb9adf9da1c60ce4734abc3",
+    "t": 1797070974
+   }
+  },
+  {
+   "key": "chunks/model.ordw.014.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 15,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 14,
+   "commit": "d718e617938f3e728dd02523a67008f13da720c7a05c75aa5e0ea8aa127d71c4",
+   "reveal": "c4a505d1be44255378718c27b78a2ec7133c8779f0a3a372e0dd76670bcd206b",
+   "id": "c4a505d1be44255378718c27b78a2ec7133c8779f0a3a372e0dd76670bcd206bi0",
+   "block": {
+    "h": 979800,
+    "hash": "000000000000000000008132d1072da178eb58b2dcb9adf9da1c60ce4734abc3",
+    "t": 1797070974
+   }
+  },
+  {
+   "key": "chunks/model.ordw.015.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 16,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 15,
+   "commit": "3a537b95e9329fe04a91814c5c5c50a40a2ad1d4b765d24f381c00af8539a923",
+   "reveal": "07296541b4f066eaa1f8351c090a525cbfea26ed266c7e1b787c352f84b187e1",
+   "id": "07296541b4f066eaa1f8351c090a525cbfea26ed266c7e1b787c352f84b187e1i0",
+   "block": {
+    "h": 979801,
+    "hash": "000000000000000000001d65bfb91131598a6cbd02002e11b956f1d1b3b551d2",
+    "t": 1797071275
+   }
+  },
+  {
+   "key": "chunks/model.ordw.016.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 17,
+   "parts": 18,
+   "bytes": 395000,
+   "vout": 16,
+   "commit": "0eb40db74bfb69c27e621ae317795a37e80ccae2be1a8ed672110f32275507c5",
+   "reveal": "45c0c53857b4196daa751ba5190fdd03163dfafb819356d411f47393e6299b97",
+   "id": "45c0c53857b4196daa751ba5190fdd03163dfafb819356d411f47393e6299b97i0",
+   "block": {
+    "h": 979800,
+    "hash": "000000000000000000008132d1072da178eb58b2dcb9adf9da1c60ce4734abc3",
+    "t": 1797070974
+   }
+  },
+  {
+   "key": "chunks/model.ordw.017.bin",
+   "label": "model.ordw",
+   "group": "model",
+   "part": 18,
+   "parts": 18,
+   "bytes": 29952,
+   "vout": 17,
+   "commit": "1d04db2d46b79239286141b35d1f3bc81f171648a44dd3d736fa84f61c545bbc",
+   "reveal": "4c1a0cf0bc3f07a43053166700c13063e1b5cef9a4fc3beecec3a6d24355994e",
+   "id": "4c1a0cf0bc3f07a43053166700c13063e1b5cef9a4fc3beecec3a6d24355994ei0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tokenizer.ordt.bin",
+   "label": "tokenizer.ordt",
+   "group": "model",
+   "part": 1,
+   "parts": 1,
+   "bytes": 15368,
+   "vout": 18,
+   "commit": "844c5c1679fdf18c7eea6e3cde74e05c26f5a60b9efecd8376bffe45ca9e0eac",
+   "reveal": "d28cbcb6a14aa4b2cf61bd3bf3378aff658d55bb5f5005089f1656a0a104054d",
+   "id": "d28cbcb6a14aa4b2cf61bd3bf3378aff658d55bb5f5005089f1656a0a104054di0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/canon.genesis.txt",
+   "label": "canon/genesis.txt",
+   "group": "canon",
+   "part": 1,
+   "parts": 1,
+   "bytes": 251,
+   "vout": 19,
+   "commit": "ced1b4f68244080365a2a4c954f130d1ee706fb38abf14cc1ecf398c0bed36e9",
+   "reveal": "a2863f386da97365f17ad66820f0b876070f71f12f1c77ebab7210922b057a07",
+   "id": "a2863f386da97365f17ad66820f0b876070f71f12f1c77ebab7210922b057a07i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/canon.whitepaper.txt",
+   "label": "canon/whitepaper.txt",
+   "group": "canon",
+   "part": 1,
+   "parts": 1,
+   "bytes": 22087,
+   "vout": 20,
+   "commit": "1fd42b96628b38dd7e68811ab5142961d3c9563d2522e2afb4f50dcfb6b6c994",
+   "reveal": "3a5892bb817e8a3ebf63fb2215131210b876372e85065f24c6e6aa3c916623c5",
+   "id": "3a5892bb817e8a3ebf63fb2215131210b876372e85065f24c6e6aa3c916623c5i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/canon.satoshi-announce.txt",
+   "label": "canon/satoshi-announce.txt",
+   "group": "canon",
+   "part": 1,
+   "parts": 1,
+   "bytes": 1848,
+   "vout": 21,
+   "commit": "9730489adce62680dfb3195bfe35f232999c5934aba665884c68a62d11770e17",
+   "reveal": "cd3069ca5e2e35e507f5af5e02b9a3b8a07e443cb39a763fed83ccd052208d03",
+   "id": "cd3069ca5e2e35e507f5af5e02b9a3b8a07e443cb39a763fed83ccd052208d03i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/canon.satoshi-v0.1.txt",
+   "label": "canon/satoshi-v0.1.txt",
+   "group": "canon",
+   "part": 1,
+   "parts": 1,
+   "bytes": 2664,
+   "vout": 22,
+   "commit": "d3e9ff0bea129feb99a1c73c58eb3e245a54f88b652300015460553d6991bf97",
+   "reveal": "96faa2014ccf87fa394bc64c27f4544944e829e19344d0f6cd17531ccde05fc6",
+   "id": "96faa2014ccf87fa394bc64c27f4544944e829e19344d0f6cd17531ccde05fc6i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/canon.satoshi-p2pf.txt",
+   "label": "canon/satoshi-p2pf.txt",
+   "group": "canon",
+   "part": 1,
+   "parts": 1,
+   "bytes": 3269,
+   "vout": 23,
+   "commit": "f01318f26569e52264df60049f04c9e48d699b71299ce9fa8109e6c0a9aa29a6",
+   "reveal": "06067a805cd6302cb20e0a25be52a9ac1098b542d9eef43d7d57c93a839c3d15",
+   "id": "06067a805cd6302cb20e0a25be52a9ac1098b542d9eef43d7d57c93a839c3d15i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/canon.hughes.txt",
+   "label": "canon/hughes.txt",
+   "group": "canon",
+   "part": 1,
+   "parts": 1,
+   "bytes": 5280,
+   "vout": 24,
+   "commit": "8a24203ec2f02e0bf12de1ffce4cfa79ee07539d3d1a1b15c58d62ba5f9015af",
+   "reveal": "be3308b5deb2a88b9f2bebf2d9593e33be72ceb5b8028237a8319a480d1e81cd",
+   "id": "be3308b5deb2a88b9f2bebf2d9593e33be72ceb5b8028237a8319a480d1e81cdi0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/canon.may.txt",
+   "label": "canon/may.txt",
+   "group": "canon",
+   "part": 1,
+   "parts": 1,
+   "bytes": 4979,
+   "vout": 25,
+   "commit": "b16a2d99d7dc7480206dfaaff27d1c4727cb44330761a3eb83403617724694ab",
+   "reveal": "1305fe63a5df2c567afa6ea540be55d2375c2a6cd375c06c63e75570a6b57462",
+   "id": "1305fe63a5df2c567afa6ea540be55d2375c2a6cd375c06c63e75570a6b57462i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/canon.barlow.txt",
+   "label": "canon/barlow.txt",
+   "group": "canon",
+   "part": 1,
+   "parts": 1,
+   "bytes": 5171,
+   "vout": 26,
+   "commit": "1f13b29f1b1f2426b0820c3e4ce0e5980189aac80c0c750cbd9def4966e1b18f",
+   "reveal": "d1981b7a1725d78b92a052f8934d0b8f19dfd9c1da32d05b453ea26c8c5134e8",
+   "id": "d1981b7a1725d78b92a052f8934d0b8f19dfd9c1da32d05b453ea26c8c5134e8i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/canon.zimmermann.txt",
+   "label": "canon/zimmermann.txt",
+   "group": "canon",
+   "part": 1,
+   "parts": 1,
+   "bytes": 12196,
+   "vout": 27,
+   "commit": "4752f7d5573d13fc7975729308162248fba3238efa42394c29027adae7e42999",
+   "reveal": "eda5fd2b0ba73131ab32b847a3ff208d4ce42058829d331be58226a50bf4c095",
+   "id": "eda5fd2b0ba73131ab32b847a3ff208d4ce42058829d331be58226a50bf4c095i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/canon.b-money.txt",
+   "label": "canon/b-money.txt",
+   "group": "canon",
+   "part": 1,
+   "parts": 1,
+   "bytes": 8394,
+   "vout": 28,
+   "commit": "b5e69a30622ae492eefe2f3449f02e8864c50ef4b5ed5b6c7a5dda0ff99bfe5d",
+   "reveal": "dd54a3198a520ab4cfc5a85b9d5b187b19512637954776cf60fc23145e3a4685",
+   "id": "dd54a3198a520ab4cfc5a85b9d5b187b19512637954776cf60fc23145e3a4685i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/canon.hashcash.txt",
+   "label": "canon/hashcash.txt",
+   "group": "canon",
+   "part": 1,
+   "parts": 1,
+   "bytes": 32147,
+   "vout": 29,
+   "commit": "afdf5af2780d258fdd0b08db1c748f6e95735134e5d6f30dbe3c10f94fbcc42f",
+   "reveal": "6102aeb11d1505b26b41ee02cebb20c15efcf5cb62e08c88618b74f5dd436ab5",
+   "id": "6102aeb11d1505b26b41ee02cebb20c15efcf5cb62e08c88618b74f5dd436ab5i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/canon.bit-gold.txt",
+   "label": "canon/bit-gold.txt",
+   "group": "canon",
+   "part": 1,
+   "parts": 1,
+   "bytes": 6022,
+   "vout": 30,
+   "commit": "ea65f0121021d125e951ddd6e637c2eb587d16e28e554ffa21d5ca456fc97ea7",
+   "reveal": "ae142f06c0a38bc5ec7c4dd4ea79ba4706c8b0711e3f1b24e3a9afb1f117c9c4",
+   "id": "ae142f06c0a38bc5ec7c4dd4ea79ba4706c8b0711e3f1b24e3a9afb1f117c9c4i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/canon.finney.txt",
+   "label": "canon/finney.txt",
+   "group": "canon",
+   "part": 1,
+   "parts": 1,
+   "bytes": 5479,
+   "vout": 31,
+   "commit": "a7d315f69c8caed4cc46015e6144f491b287094d12d922fea198175f340161ae",
+   "reveal": "177e7aeef7aed1c40b64bd2ab91e528979a6e899e3b0bf01feb8624fd1bfc8ba",
+   "id": "177e7aeef7aed1c40b64bd2ab91e528979a6e899e3b0bf01feb8624fd1bfc8bai0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/canon.cyphernomicon.txt.000.txt",
+   "label": "canon/cyphernomicon.txt",
+   "group": "canon",
+   "part": 1,
+   "parts": 3,
+   "bytes": 394997,
+   "vout": 32,
+   "commit": "5245bef6ec636bc9221a748766ff894c9330717be7bab28284526eae4c8558d5",
+   "reveal": "9f57aa3f99a132c3e89efd0b321b21260984cf7320064328e4b38d33e4fb5408",
+   "id": "9f57aa3f99a132c3e89efd0b321b21260984cf7320064328e4b38d33e4fb5408i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/canon.cyphernomicon.txt.001.txt",
+   "label": "canon/cyphernomicon.txt",
+   "group": "canon",
+   "part": 2,
+   "parts": 3,
+   "bytes": 394952,
+   "vout": 33,
+   "commit": "a594b17b27ae0e2e44a75d0fe12af5fc989ff1f12f16fbba01c22693e406f4b3",
+   "reveal": "db55b28a39953ca824ef4f8955c28febe3683a3cef995c3d2f4e8c757225718f",
+   "id": "db55b28a39953ca824ef4f8955c28febe3683a3cef995c3d2f4e8c757225718fi0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/canon.cyphernomicon.txt.002.txt",
+   "label": "canon/cyphernomicon.txt",
+   "group": "canon",
+   "part": 3,
+   "parts": 3,
+   "bytes": 309831,
+   "vout": 34,
+   "commit": "c1c18eb9c8f95b5655f40dc1dbd0b474b6cc22dbf296ac4d0b03386cc3b7d4ae",
+   "reveal": "d091b1b7891165a86f6a1395bc814105520ce1471c87f796d03975e8b1d764bc",
+   "id": "d091b1b7891165a86f6a1395bc814105520ce1471c87f796d03975e8b1d764bci0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/MANIFESTO.txt",
+   "label": "MANIFESTO.txt",
+   "group": "front",
+   "part": 1,
+   "parts": 1,
+   "bytes": 1501,
+   "vout": 35,
+   "commit": "3e8df342bac26c80372d9ad1834ad7f5a5a423d0fb396fbce42112b936a96e67",
+   "reveal": "5a8c1aef8f84e742696be0ed51e056ce47577c5974adf5dfbcdd085711760812",
+   "id": "5a8c1aef8f84e742696be0ed51e056ce47577c5974adf5dfbcdd085711760812i0",
+   "note": "the statement",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/SPEC.txt",
+   "label": "SPEC.txt",
+   "group": "code",
+   "part": 1,
+   "parts": 1,
+   "bytes": 12460,
+   "vout": 36,
+   "commit": "886fc5afcd7f018abe819477e4d183b94f8c2f8175fabe01d42205bbedcff296",
+   "reveal": "38c99ba21b83ab0e148e628e27dbf7cf3431d950489a63aecd7afb99a6da1d48",
+   "id": "38c99ba21b83ab0e148e628e27dbf7cf3431d950489a63aecd7afb99a6da1d48i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/ordinance.c.txt",
+   "label": "ordinance.c",
+   "group": "code",
+   "part": 1,
+   "parts": 1,
+   "bytes": 36667,
+   "vout": 37,
+   "commit": "9b68c6442a7ff1057af068af0e428206bb5464feed3e7dbe62d0a8cfcee162ff",
+   "reveal": "554db05ead26ae0414d5d406d63c14d0109d9f793a18c8d0261691a70991c155",
+   "id": "554db05ead26ae0414d5d406d63c14d0109d9f793a18c8d0261691a70991c155i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/engine.js",
+   "label": "engine.js",
+   "group": "code",
+   "part": 1,
+   "parts": 1,
+   "bytes": 19431,
+   "vout": 38,
+   "commit": "6f22e21b7d387feea7ae6af86c0f5d6624bdc2059ba5f72a5e0e541412a2de29",
+   "reveal": "c5b5bba18aecf2a5ba019da6a212f29baafddfaee72fbaea2dcd7f268636a1df",
+   "id": "c5b5bba18aecf2a5ba019da6a212f29baafddfaee72fbaea2dcd7f268636a1dfi0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/train.build_canon.py",
+   "label": "train/build_canon.py",
+   "group": "code",
+   "part": 1,
+   "parts": 1,
+   "bytes": 9850,
+   "vout": 39,
+   "commit": "e0a385b9ee42f6601c2424bc1660e19caaf1793c0db7814aa9d55816088e8fd6",
+   "reveal": "1f0bbd0d95e8bfc7ba67836049bec167b6d1e265e1e92cdb7e7b578cd9280238",
+   "id": "1f0bbd0d95e8bfc7ba67836049bec167b6d1e265e1e92cdb7e7b578cd9280238i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/train.bpe.py",
+   "label": "train/bpe.py",
+   "group": "code",
+   "part": 1,
+   "parts": 1,
+   "bytes": 5045,
+   "vout": 40,
+   "commit": "97f15febc32e6299ef03dcd14c7fde30062610a7c5fe2b5755314dc16c8e91d6",
+   "reveal": "d2244e5d7829a40595b95ed24e83ed89e52ffe01b33a4e9b5f474921d372112c",
+   "id": "d2244e5d7829a40595b95ed24e83ed89e52ffe01b33a4e9b5f474921d372112ci0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/train.prepare_data.py",
+   "label": "train/prepare_data.py",
+   "group": "code",
+   "part": 1,
+   "parts": 1,
+   "bytes": 3056,
+   "vout": 41,
+   "commit": "a82b76040aff784061d4be9beecddbf682be7da29c1b75a382fac74a5a22cbed",
+   "reveal": "f64e7ee94d050b90ab272ccfb4a68061b66b3cb0fd2cf48e853e92f54a1e80d7",
+   "id": "f64e7ee94d050b90ab272ccfb4a68061b66b3cb0fd2cf48e853e92f54a1e80d7i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/train.canon_starts.py",
+   "label": "train/canon_starts.py",
+   "group": "code",
+   "part": 1,
+   "parts": 1,
+   "bytes": 1870,
+   "vout": 42,
+   "commit": "2b95da767a4b019b68491a587594ec6977bdded5997d60a429de9a2b2138a838",
+   "reveal": "7cc36f3c04fff503f8986854afa0165e31c9589784ec73230c0144812258eb22",
+   "id": "7cc36f3c04fff503f8986854afa0165e31c9589784ec73230c0144812258eb22i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/train.model.py",
+   "label": "train/model.py",
+   "group": "code",
+   "part": 1,
+   "parts": 1,
+   "bytes": 5042,
+   "vout": 43,
+   "commit": "98bbf9a98886dbec6cdcb38a37907a7ffb61536bd0373c0ea3dc2fbc0b8893e6",
+   "reveal": "4032098c9d0897da4e29043d0c18ec9484155167f801f5ded842569ab48f8c67",
+   "id": "4032098c9d0897da4e29043d0c18ec9484155167f801f5ded842569ab48f8c67i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/train.train.py",
+   "label": "train/train.py",
+   "group": "code",
+   "part": 1,
+   "parts": 1,
+   "bytes": 5944,
+   "vout": 44,
+   "commit": "2ceb9e5c8e3b790e70f15dcdfc73573cfc4fc85cad33eb474754376580e5b43d",
+   "reveal": "f04afcb696a6a63804b4c9ed10000fcf9f59d35f33a1ee84ca704f51753be51e",
+   "id": "f04afcb696a6a63804b4c9ed10000fcf9f59d35f33a1ee84ca704f51753be51ei0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/train.export.py",
+   "label": "train/export.py",
+   "group": "code",
+   "part": 1,
+   "parts": 1,
+   "bytes": 5619,
+   "vout": 45,
+   "commit": "2b76c44662ec331e062b1a1fb15ba93e1ed6fc2ee4136ef1be274a8ea8349af2",
+   "reveal": "26b29e8db1d8822f32be15d4c80b8e0f49e2a1f560834891d27d02c02648f741",
+   "id": "26b29e8db1d8822f32be15d4c80b8e0f49e2a1f560834891d27d02c02648f741i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tests.crosscheck.py",
+   "label": "tests/crosscheck.py",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 12176,
+   "vout": 46,
+   "commit": "d93ff87ada31aefd0f9d34f4aa917e94d66cf6fe7764ad54968c4407ce9b12ba",
+   "reveal": "58d0d29d5c32d5c399b7f098bb4c42281ba68153abe7d45963bbacbc2df4fa71",
+   "id": "58d0d29d5c32d5c399b7f098bb4c42281ba68153abe7d45963bbacbc2df4fa71i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tests.ordw.py",
+   "label": "tests/ordw.py",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 3740,
+   "vout": 47,
+   "commit": "f8c13e61193273011359b3c6350ef5b788298c4b2bc8500d15d2671a1c42186f",
+   "reveal": "19f0ba8a2130afe0299045b917b2ab46837a93b94265489a42647b96a701330b",
+   "id": "19f0ba8a2130afe0299045b917b2ab46837a93b94265489a42647b96a701330bi0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tests.parity.js",
+   "label": "tests/parity.js",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 2369,
+   "vout": 48,
+   "commit": "785caadcdc9411f3e6fd281e62878955eed2ac7451611f96972025debfc33580",
+   "reveal": "919b096ce049bb718526b816fc7c9b13060e829c04f3a61f232a1f28579c7cbd",
+   "id": "919b096ce049bb718526b816fc7c9b13060e829c04f3a61f232a1f28579c7cbdi0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tests.quality.py",
+   "label": "tests/quality.py",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 5340,
+   "vout": 49,
+   "commit": "65757db35d77b1e3e665957863fe1dce9a4a18a12a2ffa9b4b3b17885ce24fff",
+   "reveal": "a690948c534bc2f585219121aae97c6909fa2afcab4e700128a424e36f677ad1",
+   "id": "a690948c534bc2f585219121aae97c6909fa2afcab4e700128a424e36f677ad1i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tests.questions.js",
+   "label": "tests/questions.js",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 3664,
+   "vout": 50,
+   "commit": "d97c04291d07445137493ac6378d948f4b37591f486aed5db139004118f09a58",
+   "reveal": "570252ac259427aa9e5b5524e280300c2a9e80a311b4c41b5e79b00976e8df0f",
+   "id": "570252ac259427aa9e5b5524e280300c2a9e80a311b4c41b5e79b00976e8df0fi0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tests.style.py",
+   "label": "tests/style.py",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 3427,
+   "vout": 51,
+   "commit": "ea1ab5e805192d4a374cc4235af7196a6da246d46b5f7ff46d7a4fa0a215e613",
+   "reveal": "41860768747641378efad3f7e35c173bec45dd4759e6204bca00199dfe6f4165",
+   "id": "41860768747641378efad3f7e35c173bec45dd4759e6204bca00199dfe6f4165i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tests.fuzz.py",
+   "label": "tests/fuzz.py",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 3983,
+   "vout": 52,
+   "commit": "82ba0ce815982bdcf57281ac2f2010b7e0c599e250c3c39933b0c891320ba40a",
+   "reveal": "f565adc107f80625eb08bb084313a10694cdda284d9b6481803775df4274f759",
+   "id": "f565adc107f80625eb08bb084313a10694cdda284d9b6481803775df4274f759i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tests.dump_weights.c.txt",
+   "label": "tests/dump_weights.c",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 1457,
+   "vout": 53,
+   "commit": "b3c8a1bcb564c98bbf71640b8627332d8f822ebc3dde159524e764ef22ae2889",
+   "reveal": "0e4e6cd732016640409ff17733b77b6fdd022c4e46f2d420a148471a0e79920b",
+   "id": "0e4e6cd732016640409ff17733b77b6fdd022c4e46f2d420a148471a0e79920bi0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tests.dump_logits.c.txt",
+   "label": "tests/dump_logits.c",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 2078,
+   "vout": 54,
+   "commit": "4e3391afff5922b240d7b94cdc3be099cdf90b4d7db54230a92df517b9fcd227",
+   "reveal": "dc52dc266f42a9196dd414c286b994f2f9c44a601ebf262022b7d48d785e2067",
+   "id": "dc52dc266f42a9196dd414c286b994f2f9c44a601ebf262022b7d48d785e2067i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tests.browser.js",
+   "label": "tests/browser.js",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 6047,
+   "vout": 55,
+   "commit": "c82259ee95f312d30def3d8dbb60e62288ef0d9c81ed2415e82f1a9a3dac8de0",
+   "reveal": "2ca9a08bf9911942f045446f206e6d19a8f6599fa131b5b9f83d7fb2fe1f57b0",
+   "id": "2ca9a08bf9911942f045446f206e6d19a8f6599fa131b5b9f83d7fb2fe1f57b0i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tests.preview.js",
+   "label": "tests/preview.js",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 8151,
+   "vout": 56,
+   "commit": "7f70f420a5dafb9da6ae786de4975df7a05a180ec9b22fdb9916f8e7f4ec8458",
+   "reveal": "33eb896dfbb18ad776711127a295004c9c150457b4292234f541265645d47c53",
+   "id": "33eb896dfbb18ad776711127a295004c9c150457b4292234f541265645d47c53i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tests.faults.js",
+   "label": "tests/faults.js",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 1544,
+   "vout": 57,
+   "commit": "bd9835f299348945524447d3b38c933b3c286eae2e62dba034b6b82aafbe725f",
+   "reveal": "43adeb13372034e76d95964d96a154cda4a82650a9d703a47d308f4e0e1c0389",
+   "id": "43adeb13372034e76d95964d96a154cda4a82650a9d703a47d308f4e0e1c0389i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tests.clang-format.txt",
+   "label": "tests/clang-format",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 1965,
+   "vout": 58,
+   "commit": "9d46c80357ea464936e06bb0a17ae9992d3c2d701435d5eb0d955830e155cf9b",
+   "reveal": "b962641beed6b47025bbf1af4aeccc701a39241e18e22a2df9a34d4bcf62f908",
+   "id": "b962641beed6b47025bbf1af4aeccc701a39241e18e22a2df9a34d4bcf62f908i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tools.fetch.py",
+   "label": "tools/fetch.py",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 4818,
+   "vout": 59,
+   "commit": "d419158c3c227ff76d658d6250caa373fe2de6ad24a3c90de0238aa30189e9fd",
+   "reveal": "252d691d4bec9e96cc3511445a513092b38e317aa355cc368f85ae94ef2fd567",
+   "id": "252d691d4bec9e96cc3511445a513092b38e317aa355cc368f85ae94ef2fd567i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tools.package.py",
+   "label": "tools/package.py",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 11558,
+   "vout": 60,
+   "commit": "957682ab7ccab37a6a41e8ee0be79baaf6b0b567b4f1ade7d9552fa9a5745d16",
+   "reveal": "c031484d9ecadfb84ac8305c3f6e1df367dae012567574ba3d787ddf6e00e0a5",
+   "id": "c031484d9ecadfb84ac8305c3f6e1df367dae012567574ba3d787ddf6e00e0a5i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tools.deploy.py",
+   "label": "tools/deploy.py",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 13182,
+   "vout": 61,
+   "commit": "e0046ee18d47a6c1e9f4db9ec378e66f2372794082361a824e65af380557a945",
+   "reveal": "52709ba2ced976ffbebfefe68890111ec2ea4eac60a8e8ae431e814d7c4256fc",
+   "id": "52709ba2ced976ffbebfefe68890111ec2ea4eac60a8e8ae431e814d7c4256fci0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "chunks/tools.fund.py",
+   "label": "tools/fund.py",
+   "group": "tests",
+   "part": 1,
+   "parts": 1,
+   "bytes": 7068,
+   "vout": 62,
+   "commit": "7f2ba3c99102f01c01c2169cf81069fe538b7c65977276b691a9eba406feccfc",
+   "reveal": "8a3b62446c699e75be88c3089a36ba119683c7f1068fe318c38eb5450c9433d5",
+   "id": "8a3b62446c699e75be88c3089a36ba119683c7f1068fe318c38eb5450c9433d5i0",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "manifest.json",
+   "label": "manifest.json",
+   "group": "front",
+   "part": 1,
+   "parts": 1,
+   "bytes": 29730,
+   "vout": 63,
+   "commit": "125f2cc620fa9b079591c201171fe4444947e08aae5f9ac8d62f56497f7b9987",
+   "reveal": "a43cad713d9babab21955e9ccf25b4aaa72fff20673246103e31492d4709fcdc",
+   "id": "a43cad713d9babab21955e9ccf25b4aaa72fff20673246103e31492d4709fcdci0",
+   "note": "the list of every piece and its hash",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  },
+  {
+   "key": "index.html",
+   "label": "index.html",
+   "group": "front",
+   "part": 1,
+   "parts": 1,
+   "bytes": 26203,
+   "vout": 64,
+   "commit": "501027ed61989904470fd8bc9c978926cf341112e8e321c892278cc4ae297235",
+   "reveal": "49044121279e75df71b733fb3755c2dcb6aa7fd7bf1d3b1933960974c95c01cb",
+   "id": "49044121279e75df71b733fb3755c2dcb6aa7fd7bf1d3b1933960974c95c01cbi0",
+   "note": "the page",
+   "block": {
+    "h": 979799,
+    "hash": "00000000000000000001f838b673921b0239ad052d05a8f3b7a1e4b3450cbc21",
+    "t": 1797070900
+   }
+  }
+ ]
+}
