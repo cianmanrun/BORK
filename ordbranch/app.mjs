@@ -629,7 +629,41 @@ function handle(fn) {
     }
   };
 }
+function syncFileName(input) {
+  const name = input.files[0]?.name || "No file selected";
+  document.getElementById(input.getAttribute("aria-describedby")).textContent =
+    name;
+}
+function prepareFilePickers() {
+  for (const input of main.querySelectorAll('input[type="file"]')) {
+    input.setAttribute("aria-label", input.labels[0].textContent.trim());
+    const picker = document.createElement("span");
+    picker.className = "file-picker";
+    picker.innerHTML =
+      '<span class="file-trigger"><span aria-hidden="true">Choose file</span></span><span class="file-name"></span>';
+    input.before(picker);
+    const name = picker.lastElementChild;
+    name.id = input.id + "-name";
+    input.setAttribute("aria-describedby", name.id);
+    input.title = "Choose file";
+    picker.firstElementChild.append(input);
+    input.addEventListener("change", () => syncFileName(input));
+    syncFileName(input);
+  }
+}
+main.addEventListener(
+  "invalid",
+  (event) => {
+    if (event.target.validity.valueMissing)
+      event.target.setCustomValidity("Please fill out this field.");
+  },
+  true,
+);
+main.addEventListener("input", (event) => {
+  if (event.target.validity?.customError) event.target.setCustomValidity("");
+});
 function wire(route, id, expected) {
+  prepareFilePickers();
   if (route === "verify") {
     let fileCheck = 0;
     $("#verify-file").onchange = async (e) => {
@@ -650,6 +684,7 @@ function wire(route, id, expected) {
     $("#verify-select").onchange = () => {
       fileCheck++;
       $("#verify-file").value = "";
+      syncFileName($("#verify-file"));
       $("#file-result").textContent = "";
     };
     $("#verify-model").onclick = handle(async () => {

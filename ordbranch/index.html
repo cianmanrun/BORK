@@ -24,13 +24,6 @@
           document.querySelector('meta[name="theme-color"]').content = dark
             ? "#101010"
             : "#ffffff";
-          const button = document.getElementById("theme-toggle");
-          if (button) {
-            button.setAttribute("aria-pressed", String(dark));
-            button.title = dark
-              ? "Switch to light mode"
-              : "Switch to dark mode";
-          }
         }
         apply();
         system.addEventListener("change", apply);
@@ -116,12 +109,7 @@
           </svg>
           <span>@ordbranch</span>
         </a>
-        <button
-          type="button"
-          id="theme-toggle"
-          aria-label="Dark mode"
-          aria-pressed="false"
-        >
+        <button type="button" id="theme-toggle">
           <svg
             class="moon"
             aria-hidden="true"
@@ -151,6 +139,8 @@
               d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"
             />
           </svg>
+          <span class="moon">Dark mode</span>
+          <span class="sun">Light mode</span>
         </button>
       </div>
       <button type="button" id="jump-index" aria-controls="doc-side">
