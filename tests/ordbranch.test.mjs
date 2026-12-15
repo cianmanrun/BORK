@@ -15,6 +15,7 @@ import {
   scriptAnswer,
   holdout,
   parsePairs,
+  parseTestSet,
 } from "../ordbranch/branch.mjs";
 import { envelopes } from "../ordbranch/chain.mjs";
 import { publication, resolvePublication } from "../ordbranch/publication.mjs";
@@ -122,4 +123,20 @@ test("validates examples and witness pushes incl. chunked content", () => {
   );
   assert.equal(new TextDecoder().decode(envelopes(script)[0].data), "ABC");
   assert.throws(() => envelopes(script.subarray(0, 16)));
+});
+
+test("custom evaluation sets preserve reference text and reject ambiguous inputs", () => {
+  assert.deepEqual(parseTestSet("  P => <Atlas>  \nQ => 0"), [
+    ["P", "<Atlas>"],
+    ["Q", "0"],
+  ]);
+  for (const input of [
+    "",
+    Array.from({ length: 9 }, (_, i) => i + " => ok").join("\n"),
+    "P => 1\nP => 2",
+    "P =>",
+    "P => a => b",
+  ]) {
+    assert.throws(() => parseTestSet(input));
+  }
 });

@@ -11,6 +11,7 @@ import {
   holdout,
   scriptAnswer,
   parsePairs,
+  parseTestSet,
 } from "./branch.mjs";
 import { inscription } from "./chain.mjs";
 import { publication, resolvePublication } from "./publication.mjs";
@@ -297,6 +298,14 @@ function compare(id) {
     '</label></div><label>Prompt<input id="prompt" maxlength="400" value="OP_2 OP_3 OP_ADD" required></label><details><summary>Runner settings</summary>' +
     sourceControl +
     '<p>Greedy decoding · first 12 output tokens · frozen ORDW v2 foundation.</p></details><div class="actions"><button class="hot">Run comparison</button><button type="button" id="benchmark">Run four test prompts</button><button type="button" data-cancel hidden>Cancel</button></div>' +
+    '<details id="test-set"><summary>Custom test set</summary><label>Prompts and reference answers<textarea id="test-pairs" rows="5" spellcheck="false">' +
+    esc(
+      holdout
+        .slice(0, 3)
+        .map((p) => p + " => " + scriptAnswer(p))
+        .join("\n"),
+    ) +
+    '</textarea></label><p class="note">Enter 1-8 lines as prompt =&gt; answer. Scoring is case-sensitive and ignores surrounding whitespace. Downloading a receipt includes these prompts and answers.</p><button type="button" id="run-test-set">Run test set</button></details>' +
     state +
     '</form><section id="outputs" aria-live="polite"></section><section class="band"><h2>Replay a saved run</h2><label class="file">Load a comparison receipt<input id="replay" type="file" accept=".json,application/json"></label></section>'
   );
@@ -336,11 +345,11 @@ function guide() {
       ],
       [
         "How are answers evaluated?",
-        "Both versions use the same prompt template, tokenizer and greedy decoder. The Script checker covers exactly two small integer pushes followed by OP_ADD or OP_SUB. It computes the expected result separately. The four test prompts are absent from the bundled training set. An exact match is scored only when the decoded output matches the expected number after trimming whitespace.",
+        "Both versions use the same prompt template, tokenizer and greedy decoder. The Script checker covers exactly two small integer pushes followed by OP_ADD or OP_SUB. It computes the expected result separately. The four test prompts are absent from the bundled training set. An exact match is scored only when the decoded output matches the expected number after trimming whitespace. In Compare, open Custom test set to supply up to eight prompts and your own reference answers. The scorecard shows exact matches for each version.",
       ],
       [
         "What does a receipt prove?",
-        "A receipt includes the two portable versions, prompt, runner revision and token sequences. Load it in Compare to repeat inference and check the token IDs. Independent replay checks a specific computation; it does not establish general intelligence or accuracy.",
+        "A receipt includes the two portable versions, prompts, any supplied references, runner revision and output token sequences. Load it in Compare to repeat inference and check the token IDs. Independent replay checks a specific computation; it does not establish general intelligence or accuracy.",
       ],
       [
         "When is my branch public?",
@@ -470,19 +479,66 @@ async function restore(id, expected) {
   const b = lineage.at(-1).bundle;
   if (started === revision) location.hash = "/model/" + leaf(b);
 }
-function displayOutputs(result) {
+function displayOutputs(result, answers, supplied) {
+  const scored = result.flatMap((row, i) =>
+    answers[i] === null
+      ? []
+      : [
+          {
+            prompt: row.prompt,
+            reference: answers[i],
+            matches: row.outputs.map((o) => o.text.trim() === answers[i]),
+          },
+        ],
+  );
+  const summary = scored.length
+    ? ["Version A", "Version B"]
+        .map(
+          (name, i) =>
+            name +
+            " matched " +
+            scored.filter((row) => row.matches[i]).length +
+            "/" +
+            scored.length,
+        )
+        .join(" \u00b7 ")
+    : "";
+  const scorecard = summary
+    ? '<section class="band" id="scorecard"><h2>Test results</h2><p>' +
+      esc(summary) +
+      '</p><div class="scroll-table"><table class="tb"><thead><tr><th>Prompt</th><th>Reference</th><th>Version A</th><th>Version B</th></tr></thead><tbody>' +
+      scored
+        .map(
+          (row) =>
+            "<tr><td>" +
+            esc(row.prompt) +
+            "</td><td>" +
+            esc(row.reference) +
+            "</td>" +
+            row.matches
+              .map((hit) => "<td>" + (hit ? "Match" : "Miss") + "</td>")
+              .join("") +
+            "</tr>",
+        )
+        .join("") +
+      "</tbody></table></div></section>"
+    : "";
+
   const output = $("#outputs");
   output.innerHTML =
+    scorecard +
     result
-      .map((row) => {
-        const expected = scriptAnswer(row.prompt);
+      .map((row, i) => {
+        const expected = answers[i];
         return (
           '<article class="band"><h2>' +
           esc(row.prompt) +
           "</h2>" +
           (expected !== null
-            ? '<p class="note">Script reference result <b>' +
-              expected +
+            ? '<p class="note">' +
+              (supplied ? "Supplied reference" : "Script reference result") +
+              " <b>" +
+              esc(expected) +
               "</b></p>"
             : "") +
           '<div class="grid">' +
@@ -512,9 +568,14 @@ function displayOutputs(result) {
       .join("") +
     '<div class="actions"><button id="save-run">Download replay receipt</button></div>';
   $("#save-run").onclick = () => blobDownload("ordbranch-replay.json", lastRun);
+  return summary;
 }
 const RUNNER = "ordbranch/greedy-12-v1";
-async function compareRun(prompts, expectedReceipt) {
+async function compareRun(
+  prompts,
+  expectedReceipt,
+  references = expectedReceipt?.references,
+) {
   const rev = revision,
     bs =
       expectedReceipt?.versions ||
@@ -532,6 +593,20 @@ async function compareRun(prompts, expectedReceipt) {
       ),
     "Invalid comparison prompts.",
   );
+  if (references !== undefined) {
+    check(
+      Array.isArray(references) && references.length === prompts.length,
+      "Invalid test set in replay receipt.",
+    );
+    const pairs = parseTestSet(
+      prompts.map((p, i) => p + " => " + references[i]).join("\n"),
+    );
+    check(
+      pairs.length === prompts.length &&
+        pairs.every(([p, r], i) => p === prompts[i] && r === references[i]),
+      "Invalid test set in replay receipt.",
+    );
+  }
   if (expectedReceipt) {
     for (const b of bs) {
       await validate(b);
@@ -551,34 +626,34 @@ async function compareRun(prompts, expectedReceipt) {
     runner: RUNNER,
     versions: bs,
     prompts,
+    ...(references ? { references } : {}),
     tokens: result.map((r) => r.outputs.map((o) => o.tokens)),
   };
-  displayOutputs(result);
-  if (expectedReceipt)
+  const summary = displayOutputs(
+    result,
+    references ?? prompts.map(scriptAnswer),
+    Boolean(references),
+  );
+  if (expectedReceipt) {
+    for (const [i, id] of ["left", "right"].entries()) {
+      const field = $("#" + id);
+      for (const b of bs)
+        if (![...field.options].some((o) => o.value === leaf(b)))
+          field.add(new Option(branchName(b), leaf(b)));
+      field.value = leaf(bs[i]);
+    }
+    $("#prompt").value = prompts[0];
+    $("#test-set").open = Boolean(references);
+    if (references)
+      $("#test-pairs").value = prompts
+        .map((p, i) => p + " => " + references[i])
+        .join("\n");
     message(
       JSON.stringify(expectedReceipt.tokens) === JSON.stringify(lastRun.tokens)
         ? "Replay verified. Every output token matches."
         : "Replay mismatch. The generated token IDs differ from the receipt.",
     );
-  else {
-    const scored = result.filter((r) => scriptAnswer(r.prompt) !== null);
-    message(
-      scored.length
-        ? ["Version A", "Version B"]
-            .map(
-              (n, i) =>
-                n +
-                " matched " +
-                scored.filter(
-                  (r) => r.outputs[i].text.trim() === scriptAnswer(r.prompt),
-                ).length +
-                "/" +
-                scored.length,
-            )
-            .join(" · ")
-        : "Comparison complete.",
-    );
-  }
+  } else message(summary || "Comparison complete.");
 }
 function pubInfo() {
   const b = versions.get($("#pub").value),
@@ -711,6 +786,7 @@ function wire(route, id, expected) {
       message("Loading verified model…");
       const b = await run({
         kind: "train",
+        numeric: $("#numeric").checked,
         name: $("#branch-name").value,
         text: $("#pairs").value,
         parent,
@@ -736,6 +812,14 @@ function wire(route, id, expected) {
     });
   if (route === "compare") {
     $("#compare").onsubmit = handle(() => compareRun([$("#prompt").value]));
+    $("#run-test-set").onclick = handle(() => {
+      const pairs = parseTestSet($("#test-pairs").value);
+      return compareRun(
+        pairs.map(([prompt]) => prompt),
+        undefined,
+        pairs.map(([, answer]) => answer),
+      );
+    });
     $("#benchmark").onclick = handle(() => compareRun(holdout));
     $("#replay").onchange = handle(async (e) => {
       const r = await boundedJson(e.target.files[0], 850000);

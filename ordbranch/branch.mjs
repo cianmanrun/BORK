@@ -146,6 +146,16 @@ export function parsePairs(text) {
     return parts;
   });
 }
+export function parseTestSet(text) {
+  const count = text.split(/\r?\n/).filter((line) => line.trim()).length;
+  check(count >= 1 && count <= 8, "Use 1-8 test prompts.");
+  const pairs = parsePairs(text);
+  check(
+    new Set(pairs.map(([p]) => p)).size === pairs.length,
+    "Each test prompt must be unique.",
+  );
+  return pairs;
+}
 export const scriptPairs =
   "OP_1 OP_2 OP_ADD => 3\nOP_2 OP_3 OP_ADD => 5\nOP_1 OP_3 OP_ADD => 4\nOP_3 OP_2 OP_SUB => 1\nOP_4 OP_2 OP_SUB => 2\nOP_4 OP_4 OP_SUB => 0\nOP_2 OP_4 OP_ADD => 6\nOP_5 OP_2 OP_ADD => 7";
 export const holdout = [
