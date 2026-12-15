@@ -14,9 +14,21 @@ let model, tok, mode;
 const status = (text) => postMessage({ status: text });
 async function part(id, source) {
   if (source === "bitcoin") return onchain(id);
-  const response = await fetch("./content/" + id);
-  check(response.ok, "Model archive unavailable.");
-  return new Uint8Array(await response.arrayBuffer());
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetch("./content/" + id);
+      if (response.status === 429 || response.status >= 500)
+        throw new TypeError("Model archive temporarily unavailable.");
+      check(
+        response.ok,
+        "Model archive unavailable (HTTP " + response.status + ").",
+      );
+      return new Uint8Array(await response.arrayBuffer());
+    } catch (error) {
+      if (!(error instanceof TypeError) || attempt === 2) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 350 * (attempt + 1)));
+    }
+  }
 }
 async function init(source) {
   if (model && mode === source) return;

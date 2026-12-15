@@ -21,6 +21,30 @@ body {
 .hdr-nav {
   flex-wrap: wrap;
 }
+.project-identifiers {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 16px;
+}
+.project-identifiers code {
+  margin-left: 3px;
+}
+.pending-x {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-left: 1px solid var(--line);
+  padding-left: 10px;
+}
+@media (max-width: 760px) {
+  .project-identifiers {
+    position: static;
+    margin-top: 5px;
+  }
+}
 .side {
   overflow-y: auto;
   scrollbar-gutter: stable;
