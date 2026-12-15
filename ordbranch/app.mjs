@@ -141,7 +141,7 @@ function card(b) {
   );
 }
 function home() {
-  return researchHome(versions, demo, officialMint);
+  return researchHome(versions, demo, officialMint, pumpLink.href);
 }
 function library() {
   return (
