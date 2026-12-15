@@ -1,0 +1,125 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import engine from "../release/engine.js";
+import {
+  ROOT,
+  MANIFEST,
+  MANIFEST_HASH,
+  foundation,
+  validate,
+  leaf,
+  train,
+  infer,
+  digest,
+  scriptAnswer,
+  holdout,
+  parsePairs,
+} from "../ordbranch/branch.mjs";
+import { envelopes } from "../ordbranch/chain.mjs";
+import { publication, resolvePublication } from "../ordbranch/publication.mjs";
+const read = fs.readFile;
+const model = new engine.Model(await read("release/model.ordw")),
+  tok = new engine.Tokenizer(await read("release/tokenizer.ordt"));
+const demo = JSON.parse(await read("ordbranch/script-branch.json"));
+test("foundation chunk bytes, order and manifest hash recover the original files", async () => {
+  const raw = await read("site/content/" + MANIFEST);
+  assert.equal(await digest(raw), MANIFEST_HASH);
+  const entries = JSON.parse(raw).files;
+  for (const name of ["model.ordw", "tokenizer.ordt"]) {
+    const entry = entries.find((f) => f.name === name),
+      parts = [];
+    for (const chunk of entry.chunks) {
+      const data = await read("site/content/" + chunk.id);
+      assert.equal(await digest(data), chunk.sha256);
+      parts.push(data);
+    }
+    assert.deepEqual(Buffer.concat(parts), await read("release/" + name));
+  }
+});
+test("trained branch restores, predicts unseen arithmetic and detects modified packages", async () => {
+  await validate(demo);
+  for (const p of holdout)
+    assert.equal(infer(model, tok, demo, p).text.trim(), scriptAnswer(p));
+  const copy = structuredClone(demo);
+  copy.layers[0].rows[0][1] *= 2;
+  await assert.rejects(validate(copy), /fingerprint/);
+  copy.layers[0].parent = "wrong";
+  await assert.rejects(validate(copy), /parent/);
+});
+test("new adapters learn from supplied labels, preserve the parent and round trip across generations", async () => {
+  const input =
+    "OP_1 OP_2 OP_ADD => 8\nOP_2 OP_2 OP_ADD => 9\nOP_1 OP_3 OP_ADD => 9";
+  const child = await train(
+    model,
+    tok,
+    demo,
+    "Custom offset",
+    input,
+    undefined,
+    true,
+  );
+  assert.equal(leaf(demo), child.layers.at(-1).parent);
+  const a = "a".repeat(64) + "i0",
+    b = "b".repeat(64) + "i0";
+  const linked = publication(child, new Map([[leaf(demo), a]]));
+  assert.ok(!linked.layers);
+  const files = new Map([
+    [a, demo],
+    [b, linked],
+  ]);
+  const readBytes = async (id) =>
+    new TextEncoder().encode(JSON.stringify(files.get(id)));
+  assert.deepEqual(
+    (await resolvePublication(b, readBytes)).at(-1).bundle,
+    child,
+  );
+  files.set(a, linked);
+  await assert.rejects(resolvePublication(b, readBytes), /circular/);
+  assert.equal(infer(model, tok, child, "OP_2 OP_3 OP_ADD").text, "10");
+  assert.equal(infer(model, tok, demo, "OP_2 OP_3 OP_ADD").text, "5");
+  assert.deepEqual(
+    infer(model, tok, child, "Example"),
+    infer(
+      model,
+      tok,
+      await validate(JSON.parse(JSON.stringify(child))),
+      "Example",
+    ),
+  );
+  const custom = await train(
+    model,
+    tok,
+    foundation(),
+    "Local phrase",
+    "Project name => OrdBranch",
+  );
+  assert.equal(infer(model, tok, custom, "Project name").text, "OrdBranch");
+  assert.equal(leaf(foundation()), ROOT);
+});
+test("validates examples and witness pushes incl. chunked content", () => {
+  assert.throws(() => parsePairs("empty"));
+  assert.equal(scriptAnswer("unknown"), null);
+  const script = Uint8Array.of(
+    0,
+    99,
+    3,
+    111,
+    114,
+    100,
+    1,
+    1,
+    1,
+    120,
+    0,
+    1,
+    65,
+    76,
+    2,
+    66,
+    67,
+    104,
+  );
+  assert.equal(new TextDecoder().decode(envelopes(script)[0].data), "ABC");
+  assert.throws(() => envelopes(script.subarray(0, 16)));
+});

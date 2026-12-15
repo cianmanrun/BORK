@@ -1,0 +1,25 @@
+{
+  "name": "ordbranch",
+  "version": "1.0.0",
+  "description": "Bitcoin model branch studio",
+  "scripts": {
+    "wallet": "esbuild ordbranch/wallet.mjs --bundle --format=esm --platform=browser --legal-comments=external --minify --outfile=ordbranch/wallet.js",
+    "test": "node --test tests/ordbranch.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cianmanrun/BORK.git"
+  },
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/cianmanrun/BORK/issues"
+  },
+  "homepage": "https://github.com/cianmanrun/BORK#readme",
+  "dependencies": {
+    "sats-connect": "1.4.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "private": true
+}

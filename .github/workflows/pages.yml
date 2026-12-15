@@ -1,4 +1,4 @@
-name: Publish BORK to GitHub Pages
+name: Publish OrdBranch to GitHub Pages
 on:
   push:
     branches: [main]
@@ -15,9 +15,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run wallet && npm test
       - id: config
         uses: actions/configure-pages@v5
-      - name: Export the tracker, model and inscription details
+      - name: Build the studio, branch library and foundation archive
         env:
           BASE_URL: ${{ steps.config.outputs.base_url }}
         run: python3 build_pages.py --output _site --url "$BASE_URL"

@@ -1,29 +1,26 @@
-# BORK 本地站点
+# OrdBranch
 
-解压整个压缩包，双击 `start.cmd` 即可在浏览器打开首页。运行环境为 Python 3.9 或更高版本，只用标准库。服务监听本机的 `127.0.0.1:18765`。要更换端口，可在本目录执行 `python server.py --port 18766 --open`。
+A browser-based studio for a Bitcoin-inscribed language model. Open the [live workspace](https://cianmanrun.github.io/BORK/) to run the foundation, train a branch, compare token sequences and publish a portable branch package. Model execution and training take place on the visitor's device.
 
-| 本地入口 | 内容 |
-| --- | --- |
-| [首页](http://127.0.0.1:18765/) | 追踪 65 个铭文，查看分组、字节数、状态和区块 |
-| [直播页](http://127.0.0.1:18765/live) | 作者发布的直播追踪入口 |
-| [Ask Brok](http://127.0.0.1:18765/ask) | 点按画面或按 Enter 加载模型，输入问题后按 Enter 生成回答 |
-| [嵌入视图](http://127.0.0.1:18765/embed) | 原站的交互画布，支持键盘选取和声音；[问答模式](http://127.0.0.1:18765/embed?ask) 与[海报模式](http://127.0.0.1:18765/embed?still) 使用同一页面 |
-| [链上模型原页](http://127.0.0.1:18765/brok) | 首页的 Open Brok 也通往此页。可生成回答、查看引用、阅读 14 篇原文，或下载权重、分词器、规范和 C 运行程序 |
+## Use the workspace
 
-## 文件
+- **Library** lists the original Brok v0.1 foundation, the bundled Script arithmetic example and locally saved branches. Restore a confirmed inscription by ID or import an exported JSON file.
+- **Studio** fits quantized output-projection changes from user-supplied prompt/answer pairs. An optional numeric head learns per-opcode affine coefficients from independent examples. A saved branch can be the parent of another.
+- **Compare** runs greedy inference and includes an independent arithmetic checker, four held-out prompts and downloadable replay receipts containing both branches.
+- **Publish** sends the exact reviewed JSON to the user's Xverse inscription approval window. The wallet controls fees and broadcasts on approval. The same package can be inscribed with ord. A transaction receipt is distinct from a confirmed inscription. Confirmed versions can be shared by URL.
+- **Guide** describes model attribution, training, verification and limitations.
 
-- `preview.png` 是项目档案馆使用的首页实拍图，画面来自 65 个铭文加载完成后的本地首页。
-- `site/` 保存站点公开的 HTML、样式、脚本、图标、分享图片和追踪清单。
-- `site/content/` 按铭文 ID 保存 65 个原始分片，共 8,224,872 字节。
-- `release/` 将分片还原为发布清单中的 44 个具名文件，另附链上原页和清单。这里可以直接找到 `model.ordw`、`tokenizer.ordt`、`canon/`、`train/`、`tests/` 和 `tools/`。
-- `server.py` 提供无扩展名的原站路由，并按内容类型返回铭文。请通过上表中的网址打开页面。
+The model is the original 15,735,168-parameter Ordinance / Brok release by Tetsuo, Boob Lazar and AgenC. Its archived artifacts stay byte-for-byte intact under site/content and release. The [original runner](https://cianmanrun.github.io/BORK/brok/) and [release tracker](https://cianmanrun.github.io/BORK/archive/) remain accessible.
 
-## 数据与链接
+## Run and verify
 
-本地版对应 Brok v0.1 主网发布。追踪清单记录的生成时间为 2026-12-12 10:35:58 UTC。原站直接提供了 36 个分片，其余 29 个从清单指定的比特币交易中恢复。已核对所有分片的字节数、发布清单的 SHA-256、清单列出的分片与合并文件的 SHA-256，并比较两个独立区块浏览器返回的链上页面内容。
+Double-click start.cmd on Windows or run python serve_ordbranch.py --open. The Python server builds the same static assets used on Pages in a temporary directory and listens on loopback. The published wallet bundle is included in the repo. Development requires Node 22+ for the following commands:
 
-断开外网时，可使用问答、阅读原文、查看已确认的铭文记录和下载模型文件。最新区块高度由浏览器向 mempool.space 或 blockstream.info 实时查询。交易、区块、社交账号和原始浏览器链接需要联网。
+    npm ci
+    npm test
+    npm run wallet
+    node ordbranch/example.mjs
+    python build_pages.py --output _site --url http://127.0.0.1:8080
+    python -m http.server 8080 --bind 127.0.0.1 --directory _site
 
-Open Brok 和铭文链接在本地打开。每个铭文的本地详情页由发布记录生成，列出 ID、哈希、区块、交易和原始浏览器链接。站点文件与铭文原件保存在磁盘上，本地服务在响应中调整导航地址。
-
-内容来自[原站](https://brok.agenc.ag/)、[原站追踪清单](https://brok.agenc.ag/pieces.json)和[链上模型原页](https://ordinals.com/content/49044121279e75df71b733fb3755c2dcb6aa7fd7bf1d3b1933960974c95c01cbi0)。
+The example generator trains from the original files. All imports validate their base, ordered parent fingerprints, adapter dimensions and quantized data. Portable files carry all intermediate adapters, never another copy of the foundation. A recorded corpus hash identifies the training inputs; it does not establish authorship or the truth of a model's answers. The default loader verifies mirrored inscription chunks; the independent witness option uses Bitcoin explorer services, not a full node on the visitor's device.

@@ -60,6 +60,16 @@ def build(out, url):
             shutil.copyfile(SITE / "content" / ident, target)
             body = body.replace('href="/content/' + ident + '"', 'href="/' + typed + '"')
         write("inscription/" + ident + "/index.html", html(body))
+    # Preserve the original release viewer and public inscription permalinks.
+    write("archive/index.html", (out / "index.html").read_text("utf-8"))
+    studio = Path(__file__).resolve().parent / "ordbranch"
+    for name in ("index.html", "app.mjs", "branch.mjs", "chain.mjs", "store.mjs", "publication.mjs",
+                 "worker.js", "wallet.js", "wallet.js.LEGAL.txt", "script-branch.json", "ordbranch.css",
+                 "mark.jpg", "icon.png", "geist.woff2", "FONT-LICENSE.txt"):
+        shutil.copyfile(studio / name, out / name)
+    shutil.copyfile(studio.parent / "preview.png", out / "preview.png")
+    write("index.html", (out / "index.html").read_text("utf-8").replace(
+        'content="./preview.png"', 'content="' + base + '/preview.png"'))
     (out / ".nojekyll").touch()
 
 
