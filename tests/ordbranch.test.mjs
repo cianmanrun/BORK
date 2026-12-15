@@ -1,3 +1,4 @@
+import { testSet, readTestSet, matchChange } from "../ordbranch/test-sets.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -174,4 +175,28 @@ test("branch differences use layer fingerprints and preserve the order on both s
     left: [a],
     right: [b],
   });
+});
+
+test("portable test collections round trip and reject invalid files", () => {
+  const saved = testSet(" Arithmetic ", "P => 1\nQ => <2>");
+  assert.deepEqual(readTestSet(JSON.parse(JSON.stringify(saved))), saved);
+  assert.equal(saved.name, "Arithmetic");
+  for (const bad of [
+    null,
+    { ...saved, format: "other" },
+    { ...saved, name: "" },
+    { ...saved, text: "P => a\nP => b" },
+  ])
+    assert.throws(() => readTestSet(bad));
+});
+test("outcomes are relative to version A", () => {
+  assert.deepEqual(
+    [
+      [false, true],
+      [true, false],
+      [true, true],
+      [false, false],
+    ].map(matchChange),
+    ["Gained", "Lost", "Both matched", "Both missed"],
+  );
 });

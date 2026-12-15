@@ -67,7 +67,7 @@ def build(out, url):
     studio = Path(__file__).resolve().parent / "ordbranch"
     for name in ("index.html", "app.mjs", "branch.mjs", "chain.mjs", "store.mjs", "publication.mjs",
                  "worker.js", "wallet.js", "wallet.js.LEGAL.txt", "script-branch.json", "ordbranch.css",
-                 "mark.jpg", "icon.png", "research.mjs", "token-config.mjs", "document.css"):
+                 "mark.jpg", "icon.png", "research.mjs", "token-config.mjs", "test-sets.mjs", "document.css"):
         shutil.copyfile(studio / name, out / name)
     if (studio / "type").is_dir():
         shutil.copytree(studio / "type", out / "type", dirs_exist_ok=True)

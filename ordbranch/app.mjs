@@ -14,6 +14,14 @@ import {
   parseTestSet,
   branchDifference,
 } from "./branch.mjs";
+import {
+  testSet,
+  readTestSet,
+  saveTestSet,
+  savedTestSets,
+  removeTestSet,
+  matchChange,
+} from "./test-sets.mjs";
 import { inscription } from "./chain.mjs";
 import { publication, resolvePublication } from "./publication.mjs";
 import { put, readAll } from "./store.mjs";
@@ -417,7 +425,9 @@ function compare(id, other) {
         .map((p) => p + " => " + scriptAnswer(p))
         .join("\n"),
     ) +
-    '</textarea></label><p class="note">Enter 1-8 lines as prompt =&gt; answer. Scoring is case-sensitive and ignores surrounding whitespace. Downloading a receipt includes these prompts and answers.</p><button type="button" id="run-test-set">Run test set</button></details>' +
+    '</textarea></label><p class="note">Enter 1-8 lines as prompt =&gt; answer. Scoring is case-sensitive and ignores surrounding whitespace. Downloading a receipt includes these prompts and answers.</p><button type="button" id="run-test-set">Run test set</button>' +
+    '<details><summary>Save or transfer a test set</summary><div class="grid"><div><label>Set name<input id="suite-name" maxlength="64" placeholder="e.g. Script arithmetic"></label><div class="actions"><button type="button" id="suite-save">Save to this browser</button><button type="button" id="suite-export">Export set JSON</button></div></div>' +
+    '<div><label>Saved sets<select id="suite-list"></select></label><div class="actions"><button type="button" id="suite-load">Load selected set</button><button type="button" id="suite-remove">Remove saved set</button></div></div></div><label>Import a test set<input type="file" id="suite-import" accept=".json,application/json"></label><p id="suite-status" role="status"></p></details></details>' +
     state +
     '</form><section id="outputs" aria-live="polite"></section><section class="band"><h2>Replay a saved run</h2><label class="file">Load a comparison receipt<input id="replay" type="file" accept=".json,application/json"></label></section>'
   );
@@ -457,7 +467,7 @@ function guide() {
       ],
       [
         "How are answers evaluated?",
-        "Both versions use the same prompt template, tokenizer and greedy decoder. The Script checker covers exactly two small integer pushes followed by OP_ADD or OP_SUB. It computes the expected result separately. The four test prompts are absent from the bundled training set. An exact match is scored only when the decoded output matches the expected number after trimming whitespace. In Compare, open Custom test set to supply up to eight prompts and your own reference answers. The scorecard shows exact matches for each version.",
+        "Both versions use the same prompt template, tokenizer and greedy decoder. The Script checker covers exactly two small integer pushes followed by OP_ADD or OP_SUB. It computes the expected result separately. The four test prompts are absent from the bundled training set. An exact match is scored only when the decoded output matches the expected number after trimming whitespace. In Compare, open Custom test set to supply up to eight prompts and your own reference answers. Save a named set in this browser or export its questions and references as JSON to use it on another device. The scorecard shows what Version B gained or lost relative to Version A.",
       ],
       [
         "What does a receipt prove?",
@@ -615,14 +625,33 @@ function displayOutputs(result, answers, supplied) {
         )
         .join(" \u00b7 ")
     : "";
+  const changes = ["Gained", "Lost", "Both matched", "Both missed"];
+  const changeSummary = changes.map(
+    (name) =>
+      name +
+      " (" +
+      scored.filter((row) => matchChange(row.matches) === name).length +
+      ")",
+  );
   const scorecard = summary
     ? '<section class="band" id="scorecard"><h2>Test results</h2><p>' +
       esc(summary) +
-      '</p><div class="scroll-table"><table class="tb"><thead><tr><th>Prompt</th><th>Reference</th><th>Version A</th><th>Version B</th></tr></thead><tbody>' +
+      '</p><label>Filter by change from A to B<select id="change-filter"><option value="">All outcomes</option>' +
+      changes
+        .map(
+          (name, i) =>
+            '<option value="' + name + '">' + changeSummary[i] + "</option>",
+        )
+        .join("") +
+      '</select></label><p class="note">' +
+      changeSummary.join(" &middot; ") +
+      '</p><p id="no-change-results" hidden>No prompts match this outcome.</p><div class="scroll-table"><table class="tb"><thead><tr><th>Prompt</th><th>Reference</th><th>Version A</th><th>Version B</th><th>Change</th></tr></thead><tbody>' +
       scored
         .map(
           (row) =>
-            "<tr><td>" +
+            '<tr data-outcome="' +
+            matchChange(row.matches) +
+            '"><td>' +
             esc(row.prompt) +
             "</td><td>" +
             esc(row.reference) +
@@ -630,7 +659,9 @@ function displayOutputs(result, answers, supplied) {
             row.matches
               .map((hit) => "<td>" + (hit ? "Match" : "Miss") + "</td>")
               .join("") +
-            "</tr>",
+            "<td>" +
+            matchChange(row.matches) +
+            "</td></tr>",
         )
         .join("") +
       "</tbody></table></div></section>"
@@ -679,6 +710,26 @@ function displayOutputs(result, answers, supplied) {
       })
       .join("") +
     '<div class="actions"><button id="save-run">Download replay receipt</button></div>';
+  if (scored.length) {
+    const filter = $("#change-filter");
+    const articles = [...output.querySelectorAll("article")];
+    const outcomes = new Map(
+      scored.map((row) => [row.prompt, matchChange(row.matches)]),
+    );
+    filter.onchange = () => {
+      for (const row of output.querySelectorAll("[data-outcome]"))
+        row.hidden = Boolean(
+          filter.value && row.dataset.outcome !== filter.value,
+        );
+      articles.forEach((article, i) => {
+        article.hidden = Boolean(
+          filter.value && outcomes.get(result[i].prompt) !== filter.value,
+        );
+      });
+      $("#no-change-results").hidden =
+        !filter.value || [...outcomes.values()].includes(filter.value);
+    };
+  }
   $("#save-run").onclick = () => blobDownload("ordbranch-replay.json", lastRun);
   return summary;
 }
@@ -756,16 +807,96 @@ async function compareRun(
     }
     $("#prompt").value = prompts[0];
     $("#test-set").open = Boolean(references);
-    if (references)
+    if (references) {
+      $("#suite-name").value = "";
+      $("#suite-list").value = "";
+      $("#suite-status").textContent = "";
       $("#test-pairs").value = prompts
         .map((p, i) => p + " => " + references[i])
         .join("\n");
+    }
     message(
       JSON.stringify(expectedReceipt.tokens) === JSON.stringify(lastRun.tokens)
         ? "Replay verified. Every output token matches."
         : "Replay mismatch. The generated token IDs differ from the receipt.",
     );
   } else message(summary || "Comparison complete.");
+}
+function wireTestSets() {
+  const name = $("#suite-name"),
+    editor = $("#test-pairs"),
+    list = $("#suite-list"),
+    status = $("#suite-status");
+  name.onkeydown = (event) => {
+    if (event.key === "Enter" && !event.isComposing) {
+      event.preventDefault();
+      $("#suite-save").click();
+    }
+  };
+  let entries = [];
+  function refresh(id = list.value) {
+    entries = savedTestSets();
+    const options = entries.map(
+      (entry) =>
+        new Option(entry.set.name + " / " + entry.id.slice(0, 8), entry.id),
+    );
+    list.replaceChildren(
+      new Option(options.length ? "Choose a saved set" : "No saved sets", ""),
+      ...options,
+    );
+    list.value = entries.some((entry) => entry.id === id) ? id : "";
+  }
+  function fill(set) {
+    name.value = set.name;
+    editor.value = set.text;
+  }
+  try {
+    refresh();
+  } catch {
+    status.textContent =
+      "Browser storage unavailable. You can still import and export files.";
+  }
+  $("#suite-save").onclick = handle(async () => {
+    const set = testSet(name.value, editor.value);
+    let id;
+    try {
+      id = await saveTestSet(set);
+      refresh(id);
+    } catch {
+      throw Error(
+        "Could not save this set in your browser. Export a JSON copy instead.",
+      );
+    }
+    status.textContent = "Saved in this browser.";
+  });
+  $("#suite-load").onclick = handle(() => {
+    refresh();
+    const entry = entries.find((e) => e.id === list.value);
+    check(entry, "Choose a saved test set.");
+    fill(entry.set);
+    status.textContent = "Loaded into the editor.";
+  });
+  $("#suite-remove").onclick = handle(() => {
+    const entry = entries.find((e) => e.id === list.value);
+    check(entry, "Choose a saved test set.");
+    if (confirm('Remove "' + entry.set.name + '" from this browser?')) {
+      removeTestSet(entry.id);
+      refresh();
+      status.textContent = "Removed from saved sets. The editor is unchanged.";
+    }
+  });
+  $("#suite-export").onclick = handle(() => {
+    const set = testSet(name.value, editor.value);
+    blobDownload("ordbranch-test-set.json", set);
+    status.textContent = "Exported questions and reference answers.";
+  });
+  $("#suite-import").onchange = handle(async (e) => {
+    const set = readTestSet(await boundedJson(e.target.files[0], 32000));
+    fill(set);
+    list.value = "";
+    status.textContent =
+      "Imported into the editor. Run the test or save it in this browser.";
+  });
 }
 function pubInfo() {
   const b = versions.get($("#pub").value),
@@ -923,6 +1054,7 @@ function wire(route, id, expected) {
       $("#download-new").onclick = () => blobDownload(filename(b), b);
     });
   if (route === "compare" && $("#compare")) {
+    wireTestSets();
     $("#compare").onsubmit = handle(() => compareRun([$("#prompt").value]));
     $("#run-test-set").onclick = handle(() => {
       const pairs = parseTestSet($("#test-pairs").value);

@@ -538,3 +538,7 @@ details p {
     padding-right: 132px;
   }
 }
+
+#outputs [hidden] {
+  display: none;
+}
