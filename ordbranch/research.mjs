@@ -116,11 +116,11 @@ function chart() {
     });
   const line = "M42,105 " + pts.map(([x, y]) => "H" + x + "V" + y).join(" ");
   return (
-    '<figure><figcaption class="caption">Foundation bytes confirmed, by Bitcoin block</figcaption><svg viewBox="0 0 360 132" role="img" aria-label="Cumulative confirmed release bytes"><path d="M42 20H344M42 62H344M42 105H344" stroke="#dedbd3" fill="none"/><path d="' +
+    '<figure><figcaption class="caption">Foundation bytes confirmed, by Bitcoin block</figcaption><svg viewBox="0 0 360 132" role="img" aria-label="Cumulative confirmed release bytes"><path d="M42 20H344M42 62H344M42 105H344" stroke="var(--line)" fill="none"/><path d="' +
     line +
     ' V105H42Z" fill="var(--orange-fill)"/><path d="' +
     line +
-    '" fill="none" stroke="var(--action-border)" stroke-width="2"/><text x="0" y="23">' +
+    '" fill="none" stroke="var(--brand)" stroke-width="2"/><text x="0" y="23">' +
     (sum / 1e6).toFixed(1) +
     ' MB</text><text x="12" y="107">0</text><text x="42" y="124">' +
     b[0].height +

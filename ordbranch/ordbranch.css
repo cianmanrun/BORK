@@ -1,14 +1,35 @@
-/* Workspace controls extend the compact document and appendix shell. */
 :root {
+  color-scheme: light;
+  --brand: #fe8f01;
+  --paper: #fff;
   --text: #231f20;
   --sub: #4a4546;
-  --line: #e6e2da;
-  --btc-orange: #f7931a;
-  --link: #a44608;
-  --link-hover: #773306;
-  --wash: #fff6ed;
-  --orange-fill: #ffe3c5;
-  --action-border: #b75a15;
+  --muted: #716f6a;
+  --line: #e2dfd9;
+  --input-line: #9c978f;
+  --link: color-mix(in srgb, var(--brand) 61%, black);
+  --link-hover: color-mix(in srgb, var(--brand) 45%, black);
+  --wash: color-mix(in srgb, var(--brand) 5%, var(--paper));
+  --orange-fill: color-mix(in srgb, var(--brand) 16%, var(--paper));
+  --action-border: var(--link);
+  --ca: #896100;
+  --up: #1a7f37;
+  --down: #c0392b;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101010;
+  --text: #f2eee8;
+  --sub: #c4bfb8;
+  --muted: #aaa398;
+  --line: #3d3932;
+  --input-line: #787064;
+  --link: var(--brand);
+  --link-hover: color-mix(in srgb, var(--brand) 70%, white);
+  --action-border: var(--brand);
+  --ca: #f5c350;
+  --up: #82cc99;
+  --down: #ff998c;
 }
 body {
   font-family: Arimo, Arial, Helvetica, sans-serif;
@@ -64,7 +85,7 @@ body {
   left: 6px;
   top: -100px;
   z-index: 20;
-  background: #fff;
+  background: var(--paper);
   padding: 5px;
 }
 .skip:focus {
@@ -88,7 +109,7 @@ textarea:focus-visible {
 }
 #official-ca a,
 #official-ca a:visited {
-  color: #896100;
+  color: var(--ca);
 }
 .fields .r {
   height: auto;
@@ -247,7 +268,7 @@ button {
     Arial,
     sans-serif;
   color: var(--text);
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--action-border);
   border-radius: 2px;
   padding: 3px 8px;
@@ -258,12 +279,20 @@ a.btn:visited {
   color: var(--text);
   text-decoration: none;
 }
-.hot {
-  background: var(--btc-orange);
+.hot,
+a.btn.hot,
+a.btn.hot:visited {
+  color: #16120e;
+  background: var(--brand);
 }
 .btn:hover,
 button:hover {
   background: var(--wash);
+}
+.hot:hover,
+a.btn.hot:hover {
+  background: color-mix(in srgb, var(--brand) 78%, white);
+  color: #16120e;
 }
 button:disabled {
   opacity: 0.6;
@@ -280,9 +309,9 @@ select {
   max-width: 100%;
   width: 100%;
   margin-top: 3px;
-  border: 1px solid #a7a29a;
+  border: 1px solid var(--input-line);
   padding: 4px 5px;
-  background: #fff;
+  background: var(--paper);
   color: var(--text);
   font:
     11px/16px Cousine,
@@ -380,7 +409,7 @@ details p {
     width: auto;
     position: static;
     border-left: 0;
-    border-top: 1px solid var(--btc-orange);
+    border-top: 1px solid var(--brand);
     margin: 8px 10px 16px;
     height: auto;
     overflow: visible;
@@ -438,5 +467,42 @@ details p {
   }
   .hdr-left {
     padding-right: 62px;
+  }
+}
+
+.front-band svg text {
+  fill: var(--sub);
+}
+#theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  color: var(--text);
+  border-color: var(--line);
+}
+#theme-toggle:hover {
+  color: var(--link);
+  border-color: var(--brand);
+}
+#theme-toggle .sun,
+[data-theme="dark"] #theme-toggle .moon {
+  display: none;
+}
+[data-theme="dark"] #theme-toggle .sun {
+  display: block;
+}
+@media (max-width: 760px) {
+  #theme-toggle {
+    position: absolute;
+    top: 4px;
+    right: 10px;
+  }
+  #jump-index {
+    right: 45px;
+  }
+  .hdr-left {
+    padding-right: 102px;
   }
 }

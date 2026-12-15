@@ -5,6 +5,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>OrdBranch</title>
     <meta name="theme-color" content="#ffffff" />
+    <script>
+      (() => {
+        const key = "ordbranch-theme";
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        const saved = () => {
+          try {
+            return localStorage.getItem(key);
+          } catch {
+            return null;
+          }
+        };
+        let preference = saved();
+        function apply() {
+          const dark =
+            preference === "dark" || (preference !== "light" && system.matches);
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+          document.querySelector('meta[name="theme-color"]').content = dark
+            ? "#101010"
+            : "#ffffff";
+          const button = document.getElementById("theme-toggle");
+          if (button) {
+            button.setAttribute("aria-pressed", String(dark));
+            button.title = dark
+              ? "Switch to light mode"
+              : "Switch to dark mode";
+          }
+        }
+        apply();
+        system.addEventListener("change", apply);
+        window.addEventListener("storage", (event) => {
+          if (event.key === key || event.key === null) {
+            preference = saved();
+            apply();
+          }
+        });
+        document.addEventListener("DOMContentLoaded", () => {
+          apply();
+          document.getElementById("theme-toggle").onclick = () => {
+            preference =
+              document.documentElement.dataset.theme === "dark"
+                ? "light"
+                : "dark";
+            try {
+              localStorage.setItem(key, preference);
+            } catch {}
+            apply();
+          };
+        });
+      })();
+    </script>
     <meta
       name="description"
       content="A working paper and browser laboratory for reproducible model branches on Bitcoin."
@@ -44,7 +94,8 @@
           href="https://pump.fun/"
           target="_blank"
           rel="noopener noreferrer"
-        >pump.fun</a>
+          >pump.fun</a
+        >
         <a
           class="official-x"
           href="https://x.com/ordbranch"
@@ -65,6 +116,42 @@
           </svg>
           <span>@ordbranch</span>
         </a>
+        <button
+          type="button"
+          id="theme-toggle"
+          aria-label="Dark mode"
+          aria-pressed="false"
+        >
+          <svg
+            class="moon"
+            aria-hidden="true"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linejoin="round"
+          >
+            <path d="M20.5 14A8.8 8.8 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z" />
+          </svg>
+          <svg
+            class="sun"
+            aria-hidden="true"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"
+            />
+          </svg>
+        </button>
       </div>
       <button type="button" id="jump-index" aria-controls="doc-side">
         Contents
