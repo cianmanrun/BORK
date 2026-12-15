@@ -12,7 +12,6 @@
   --wash: color-mix(in srgb, var(--brand) 5%, var(--paper));
   --orange-fill: color-mix(in srgb, var(--brand) 16%, var(--paper));
   --action-border: var(--link);
-  --ca: #896100;
   --up: #1a7f37;
   --down: #c0392b;
 }
@@ -27,7 +26,6 @@
   --link: var(--brand);
   --link-hover: color-mix(in srgb, var(--brand) 70%, white);
   --action-border: var(--brand);
-  --ca: #f5c350;
   --up: #82cc99;
   --down: #ff998c;
 }
@@ -109,7 +107,7 @@ textarea:focus-visible {
 }
 #official-ca a,
 #official-ca a:visited {
-  color: var(--ca);
+  color: var(--brand);
 }
 .fields .r {
   height: auto;
