@@ -159,6 +159,9 @@ export function parsePairs(text) {
     return parts;
   });
 }
+export function corpusFingerprint(pairs) {
+  return digest(JSON.stringify(pairs));
+}
 export function parseTestSet(text) {
   const count = text.split(/\r?\n/).filter((line) => line.trim()).length;
   check(count >= 1 && count <= 8, "Use 1-8 test prompts.");
@@ -370,7 +373,7 @@ export async function train(
   const layer = {
     parent: leaf(parent),
     name,
-    corpus: await digest(JSON.stringify(examples)),
+    corpus: await corpusFingerprint(examples),
     examples: examples.length,
     rows,
   };

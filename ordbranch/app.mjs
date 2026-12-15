@@ -11,6 +11,7 @@ import {
   holdout,
   scriptAnswer,
   parsePairs,
+  corpusFingerprint,
   parseTestSet,
   branchDifference,
 } from "./branch.mjs";
@@ -289,6 +290,112 @@ function library() {
     "</section>"
   );
 }
+function corpusPanel(b) {
+  return (
+    '<section class="band"><h2>Verify training examples</h2><p>Check a set of ordered prompt and answer pairs against the fingerprint recorded in a layer. Blank lines and spaces around the separator are ignored.</p>' +
+    '<div class="split"><div><label>Training layer<select id="corpus-layer">' +
+    b.layers
+      .map(
+        (l, i) =>
+          '<option value="' +
+          i +
+          '"' +
+          (i === b.layers.length - 1 ? " selected" : "") +
+          ">" +
+          (i + 1) +
+          ". " +
+          esc(l.name) +
+          " &middot; " +
+          short(l.id) +
+          "</option>",
+      )
+      .join("") +
+    '</select></label><label>Examples<textarea id="corpus-text" rows="4" spellcheck="false" placeholder="prompt =&gt; answer"></textarea></label><div class="actions"><button id="corpus-check" class="hot">Verify examples</button>' +
+    (b.layers.some((l) => l.id === demo)
+      ? '<button id="corpus-example">Use starter examples</button>'
+      : "") +
+    '</div></div><div><label>Open a training text file<input type="file" id="corpus-file" accept=".txt,text/plain"></label><p class="note">The check runs on this device. A match verifies the submitted pairs against the layer record. It does not identify the author.</p></div></div><div id="corpus-result" role="status" aria-live="polite"></div></section>'
+  );
+}
+function wireCorpusPanel(bundle) {
+  const layer = $("#corpus-layer"),
+    editor = $("#corpus-text"),
+    file = $("#corpus-file"),
+    result = $("#corpus-result");
+  let revision = 0;
+  const invalidate = () => {
+    revision++;
+    result.replaceChildren();
+  };
+  const clearFile = () => {
+    file.value = "";
+    syncFileName(file);
+  };
+  editor.oninput = () => {
+    invalidate();
+    clearFile();
+  };
+  layer.onchange = invalidate;
+  const verify = async () => {
+    invalidate();
+    const request = revision;
+    try {
+      const pairs = parsePairs(editor.value);
+      const hash = await corpusFingerprint(pairs);
+      if (revision !== request) return;
+      const selected = bundle.layers[Number(layer.value)];
+      const matches = hash === selected.corpus;
+      const other = matches
+        ? []
+        : bundle.layers.filter((l) => l.corpus === hash);
+      result.innerHTML =
+        "<h3>" +
+        (matches ? "Fingerprint matches." : "Fingerprint differs.") +
+        "</h3>" +
+        details([
+          ["Submitted pairs", pairs.length],
+          ["Computed SHA-256", "<code>" + hash + "</code>"],
+          ["Recorded SHA-256", "<code>" + selected.corpus + "</code>"],
+        ]) +
+        (other.length
+          ? "<p>Matches another layer in this branch: " +
+            other
+              .map(
+                (l) => '<a href="#/model/' + l.id + '">' + esc(l.name) + "</a>",
+              )
+              .join(", ") +
+            "</p>"
+          : "");
+    } catch (error) {
+      if (request === revision) result.textContent = error.message;
+    }
+  };
+  $("#corpus-check").onclick = verify;
+  if ($("#corpus-example"))
+    $("#corpus-example").onclick = () => {
+      invalidate();
+      clearFile();
+      editor.value = scriptPairs;
+    };
+  file.onchange = async () => {
+    invalidate();
+    const request = revision,
+      selected = file.files[0];
+    if (!selected) return;
+    try {
+      check(
+        selected.size <= 131072,
+        "Choose a training text file of 128 KiB or less.",
+      );
+      const text = await selected.text();
+      if (request !== revision) return;
+      editor.value = text;
+      await verify();
+    } catch (error) {
+      if (request === revision) result.textContent = error.message;
+    }
+  };
+}
 function modelPage(id) {
   const b = versions.get(id);
   if (!b) return missing();
@@ -370,6 +477,7 @@ function modelPage(id) {
         ex("./brok/", "Open the original model runner") +
         "</div>") +
     "</section></div>" +
+    (b.layers.length ? corpusPanel(b) : "") +
     state
   );
 }
@@ -504,6 +612,10 @@ function guide() {
         "Both versions use the same prompt template, tokenizer and greedy decoder. The Script checker covers exactly two small integer pushes followed by OP_ADD or OP_SUB. It computes the expected result separately. The four test prompts are absent from the bundled training set. An exact match is scored only when the decoded output matches the expected number after trimming whitespace. In Compare, open Custom test set to supply up to eight prompts and your own reference answers. Save a named set in this browser or export its questions and references as JSON to use it on another device. The scorecard shows what Version B gained or lost relative to Version A.",
       ],
       [
+        "How can someone check my training examples?",
+        "After training, download the training text separately from the branch package. Open the version record, choose a layer and import the text or paste the ordered pairs. OrdBranch compares their SHA-256 fingerprint to that layer. Editing an answer or reordering distinct pairs changes the fingerprint. The package contains the commitment; sharing examples is optional.",
+      ],
+      [
         "What does a receipt prove?",
         "A receipt includes the two portable versions, prompts, any supplied references, runner revision and output token sequences. Load it in Compare to repeat inference and check the token IDs. Independent replay checks a specific computation; it does not establish general intelligence or accuracy.",
       ],
@@ -556,9 +668,11 @@ function message(s) {
   if (n) n.textContent = s;
 }
 function blobDownload(name, data) {
-  const url = URL.createObjectURL(
-      new Blob([JSON.stringify(data)], { type: "application/json" }),
-    ),
+  const blob =
+    data instanceof Blob
+      ? data
+      : new Blob([JSON.stringify(data)], { type: "application/json" });
+  const url = URL.createObjectURL(blob),
     a = document.createElement("a");
   a.href = url;
   a.download = name;
@@ -1093,13 +1207,14 @@ function wire(route, id, expected) {
       const rev = revision;
       $("#completed").replaceChildren();
       const parent = versions.get($("#parent").value);
-      parsePairs($("#pairs").value);
+      const trainingText = $("#pairs").value;
+      const pairs = parsePairs(trainingText);
       message("Loading verified model…");
       const b = await run({
         kind: "train",
         numeric: $("#numeric").checked,
         name: $("#branch-name").value,
-        text: $("#pairs").value,
+        text: trainingText,
         parent,
         source: $("#source").value,
       });
@@ -1118,7 +1233,17 @@ function wire(route, id, expected) {
       $("#completed").innerHTML =
         '<div class="actions">' +
         btn("Compare with parent", "compare/" + leaf(b), true) +
-        '<button type="button" id="download-new">Download package</button></div>';
+        '<button type="button" id="download-new">Download package</button><button type="button" id="download-examples">Download training text</button></div>' +
+        '<p class="note">To check these examples later, open the <a href="#/model/' +
+        leaf(b) +
+        '/examples">training record</a>.</p>';
+      $("#download-examples").onclick = () =>
+        blobDownload(
+          "ordbranch-examples-" + leaf(b).slice(0, 12) + ".txt",
+          new Blob([pairs.map((pair) => pair.join(" => ")).join("\n") + "\n"], {
+            type: "text/plain;charset=utf-8",
+          }),
+        );
       $("#download-new").onclick = () => blobDownload(filename(b), b);
     });
   }
@@ -1175,6 +1300,10 @@ function wire(route, id, expected) {
     });
   }
   if (route === "restore") handle(() => restore(id, expected))();
+  if (route === "model" && $("#corpus-check")) {
+    wireCorpusPanel(versions.get(id));
+    if (expected === "examples") $("#corpus-layer").focus();
+  }
   if (route === "model" && $("#export"))
     $("#export").onclick = () =>
       blobDownload(filename(versions.get(id)), versions.get(id));

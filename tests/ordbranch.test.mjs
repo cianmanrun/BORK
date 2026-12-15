@@ -18,6 +18,8 @@ import {
   scriptAnswer,
   holdout,
   parsePairs,
+  corpusFingerprint,
+  scriptPairs,
   parseTestSet,
   branchDifference,
 } from "../ordbranch/branch.mjs";
@@ -255,4 +257,15 @@ test("invalid aggregate budgets fail before any model forward pass", async () =>
   const { report } = trainingPlan(fake, [["x".repeat(180), "a".repeat(17)]]);
   assert.match(report.errors[0], /example 1/);
   assert.equal(report.rows[0].notes.length, 2);
+});
+
+test("training text reproduces existing commitments and preserves meaningful edits", async () => {
+  const hash = (text) => corpusFingerprint(parsePairs(text));
+  assert.equal(await hash(scriptPairs), demo.layers[0].corpus);
+  assert.equal(
+    await hash(" X  =>  A \r\n\r\nY => B  "),
+    await hash("X => A\nY => B"),
+  );
+  assert.notEqual(await hash("X => A\nY => B"), await hash("Y => B\nX => A"));
+  assert.notEqual(await hash("X => A"), await hash("X => a"));
 });
