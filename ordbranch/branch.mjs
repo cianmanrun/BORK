@@ -236,6 +236,49 @@ function fitNumeric(examples) {
   }
   return rows;
 }
+export function trainingPlan(tok, examples) {
+  const distinct = new Set(),
+    labels = new Map(),
+    errors = [],
+    rows = [];
+  let total = 0;
+  for (const [prompt, target] of examples) {
+    if (!labels.has(prompt)) labels.set(prompt, new Set());
+    labels.get(prompt).add(target);
+  }
+  const seen = new Set();
+  const encoded = examples.map(([prompt, target], i) => {
+    const prefix = context(tok, prompt),
+      answer = [...tok.encode(target), tok.eot];
+    const notes = [],
+      length = prefix.length + answer.length;
+    if (answer.length > 17 || length > 192) {
+      const error = "Shorten the prompt or answer on example " + (i + 1) + ".";
+      errors.push(error);
+      if (answer.length > 17) notes.push("Answer exceeds 17 tokens");
+      if (length > 192) notes.push("Context exceeds 192 tokens");
+    }
+    if (labels.get(prompt).size > 1) notes.push("Conflicting answers");
+    else if (seen.has(prompt)) notes.push("Repeated example");
+    if (holdout.includes(prompt)) notes.push("Built-in test prompt");
+    seen.add(prompt);
+    answer.forEach((id) => distinct.add(id));
+    total += answer.length;
+    rows.push({
+      prompt,
+      target,
+      answerTokens: answer.length,
+      contextTokens: length,
+      notes,
+    });
+    return { prefix, answer };
+  });
+  if (total > 240)
+    errors.push("Shorten the training set to 240 answer-token observations.");
+  if (distinct.size > 128)
+    errors.push("Use fewer distinct answer tokens for a single adapter.");
+  return { encoded, report: { total, distinct: distinct.size, rows, errors } };
+}
 export async function train(
   model,
   tok,
@@ -252,16 +295,12 @@ export async function train(
     "Enter a branch name of up to 64 characters.",
   );
   const examples = parsePairs(text),
+    { encoded, report } = trainingPlan(tok, examples),
     inherited = matrices(parent),
     samples = [],
     trainable = new Map();
-  for (const [i, [input, target]] of examples.entries()) {
-    const prefix = context(tok, input),
-      answer = [...tok.encode(target), tok.eot];
-    check(
-      prefix.length + answer.length <= 192 && answer.length <= 17,
-      "Shorten the prompt or answer on line " + (i + 1) + ".",
-    );
+  check(!report.errors.length, report.errors[0]);
+  for (const [i, { prefix, answer }] of encoded.entries()) {
     const tokens = [...prefix, ...answer];
     for (let pos = 0; pos < tokens.length - 1; pos++) {
       model.forward(tokens[pos], pos);
@@ -274,20 +313,12 @@ export async function train(
         target: id,
       });
     }
-    check(
-      trainable.size <= 128,
-      "Use fewer distinct answer tokens for a single adapter.",
-    );
     progress("Encoding example " + (i + 1) + " / " + examples.length);
   }
   // Ridge regression in the sample space. Near-identical final hidden states
   // need a joint solve; sequential updates can collapse to the last label.
   const active = [...trainable.keys()],
     count = samples.length;
-  check(
-    count <= 240,
-    "Shorten the training set to 240 answer-token observations.",
-  );
   const norms = samples.map((s) => Math.sqrt(dot(s.hidden, s.hidden)) || 1);
   const lower = Array.from({ length: count }, () => new Float64Array(count));
   for (let i = 0; i < count; i++)

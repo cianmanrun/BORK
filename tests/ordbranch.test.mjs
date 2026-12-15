@@ -11,6 +11,8 @@ import {
   validate,
   leaf,
   train,
+  trainingPlan,
+  context,
   infer,
   digest,
   scriptAnswer,
@@ -199,4 +201,58 @@ test("outcomes are relative to version A", () => {
     ].map(matchChange),
     ["Gained", "Lost", "Both matched", "Both missed"],
   );
+});
+
+test("training checks count the exact sequences and distinguish conflicts, repeats and test overlap", () => {
+  const p = holdout[0],
+    examples = [
+      [p, "4"],
+      [p, "3"],
+      ["Archive name", "Atlas"],
+      ["Archive name", "Atlas"],
+    ];
+  const { report, encoded } = trainingPlan(tok, examples);
+  const targets = examples.flatMap(([, label]) => [
+    ...tok.encode(label),
+    tok.eot,
+  ]);
+  assert.equal(report.total, targets.length);
+  assert.equal(report.distinct, new Set(targets).size);
+  assert.deepEqual(report.rows[0].notes, [
+    "Conflicting answers",
+    "Built-in test prompt",
+  ]);
+  assert.deepEqual(report.rows[3].notes, ["Repeated example"]);
+  assert.deepEqual(report.errors, []);
+  assert.deepEqual(encoded[0].prefix, context(tok, p));
+  assert.equal(
+    report.rows[0].contextTokens,
+    context(tok, p).length + tok.encode("4").length + 1,
+  );
+});
+test("invalid aggregate budgets fail before any model forward pass", async () => {
+  const fake = { eot: 0, encode: (s) => Array(s.length).fill(1) };
+  const text = Array.from(
+    { length: 16 },
+    (_, i) => "Q" + i + " => " + "a".repeat(15),
+  ).join("\n");
+  await assert.rejects(
+    train(
+      { forward: () => assert.fail("ran inference") },
+      fake,
+      foundation(),
+      "Budget",
+      text,
+    ),
+    /240/,
+  );
+  const boundary = trainingPlan(
+    fake,
+    parsePairs(text.split("\n").slice(0, 15).join("\n")),
+  );
+  assert.equal(boundary.report.total, 240);
+  assert.deepEqual(boundary.report.errors, []);
+  const { report } = trainingPlan(fake, [["x".repeat(180), "a".repeat(17)]]);
+  assert.match(report.errors[0], /example 1/);
+  assert.equal(report.rows[0].notes.length, 2);
 });

@@ -384,9 +384,9 @@ function studio(id) {
     select("parent", id || ROOT) +
     '</label><label>Branch name<input id="branch-name" maxlength="64" placeholder="Name your branch" required></label><label>Training pairs<textarea rows="9" id="pairs" required>' +
     esc(scriptPairs) +
-    '</textarea></label><small>One prompt =&gt; answer per line. Up to 48 examples and 240 answer tokens including end markers.</small><div class="actions"><button class="hot">Train locally</button><button type="button" data-cancel hidden>Cancel</button></div>' +
+    '</textarea></label><small>One prompt =&gt; answer per line. Up to 48 examples and 240 answer tokens including end markers.</small><div class="actions"><button class="hot">Train locally</button><button type="button" id="check-training">Check training set</button><button type="button" data-cancel hidden>Cancel</button></div>' +
     state +
-    '<div id="completed"></div></form><aside class="card"><h2>Training settings</h2><label class="toggle"><input id="numeric" type="checkbox" checked> Fit a numeric head for Script pairs</label><p class="note">Learns a linear rule per opcode from three or more independent numeric examples. Free-text prompts use the transformer adapter.</p>' +
+    '<div id="training-report"></div><div id="completed"></div></form><aside class="card"><h2>Training settings</h2><label class="toggle"><input id="numeric" type="checkbox" checked> Fit a numeric head for Script pairs</label><p class="note">Learns a linear rule per opcode from three or more independent numeric examples. Free-text prompts use the transformer adapter.</p>' +
     sourceControl +
     details([
       ["Method", "Regularized output-layer fitting"],
@@ -394,6 +394,36 @@ function studio(id) {
       ["Export", "Quantized int8 weight rows"],
     ]) +
     '<p class="note">The starter pairs teach examples of Bitcoin Script arithmetic. Generalization is measured separately in Compare.</p></aside></div>'
+  );
+}
+function trainingReport(report) {
+  const notices = report.errors.map((e) => "<p>" + esc(e) + "</p>").join("");
+  return (
+    '<section class="band"><h2>Training set check</h2>' +
+    details([
+      ["Examples", report.rows.length + " / 48"],
+      ["Answer tokens", report.total + " / 240"],
+      ["Distinct answer tokens", report.distinct + " / 128"],
+    ]) +
+    notices +
+    '<p class="note">Counts include the end marker for each answer. Context includes the prompt template and answer. Test overlap checks the four built-in prompts.</p><div class="scroll-table"><table class="tb"><thead><tr><th>Prompt</th><th>Answer</th><th>Answer tokens / 17</th><th>Context / 192</th><th>Notes</th></tr></thead><tbody>' +
+    report.rows
+      .map(
+        (r) =>
+          "<tr><td>" +
+          esc(r.prompt) +
+          "</td><td>" +
+          esc(r.target) +
+          "</td><td>" +
+          r.answerTokens +
+          "</td><td>" +
+          r.contextTokens +
+          "</td><td>" +
+          (r.notes.map(esc).join(" / ") || "OK") +
+          "</td></tr>",
+      )
+      .join("") +
+    "</tbody></table></div></section>"
   );
 }
 function compare(id, other) {
@@ -460,6 +490,10 @@ function guide() {
       [
         "Where is the model?",
         "The Brok v0.1 foundation is split across Bitcoin inscriptions. OrdBranch checks the pinned manifest, each weight chunk and the assembled model and tokenizer with SHA-256. Choose Bitcoin transaction witnesses in the Studio or Compare runner settings to reconstruct directly via public Bitcoin explorers.",
+      ],
+      [
+        "What can I check before training?",
+        "In Studio, choose Check training set to count tokens with the verified Brok tokenizer before loading model weights. Inspect per-example limits, repeated examples, conflicting answers and exact overlap with the four built-in test prompts. Overlap matters when interpreting a score on those same prompts.",
       ],
       [
         "What does training change?",
@@ -1020,7 +1054,41 @@ function wire(route, id, expected) {
     });
   }
   if ($("[data-cancel]")) $("[data-cancel]").onclick = () => stopJob?.();
-  if (route === "studio")
+  if (route === "studio") {
+    const editor = $("#pairs"),
+      source = $("#source"),
+      panel = $("#training-report");
+    let previewRevision = 0;
+    const invalidate = () => {
+      previewRevision++;
+      if (panel.firstChild)
+        message("Training set check cleared. Run it again after editing.");
+      panel.replaceChildren();
+    };
+    editor.addEventListener("input", invalidate);
+    source.addEventListener("change", invalidate);
+    $("#check-training").onclick = handle(async () => {
+      const request = ++previewRevision;
+      panel.replaceChildren();
+      parsePairs(editor.value);
+      message("Checking training examples...");
+      const report = await run({
+        kind: "preview",
+        text: editor.value,
+        source: source.value,
+      });
+      if (!panel.isConnected) return;
+      if (request !== previewRevision) {
+        message("Examples or source changed. Run the check again.");
+        return;
+      }
+      panel.innerHTML = trainingReport(report);
+      message(
+        report.errors.length
+          ? "Training limits exceeded."
+          : "Training set is within token limits.",
+      );
+    });
     $("#train").onsubmit = handle(async () => {
       const rev = revision;
       $("#completed").replaceChildren();
@@ -1053,6 +1121,7 @@ function wire(route, id, expected) {
         '<button type="button" id="download-new">Download package</button></div>';
       $("#download-new").onclick = () => blobDownload(filename(b), b);
     });
+  }
   if (route === "compare" && $("#compare")) {
     wireTestSets();
     $("#compare").onsubmit = handle(() => compareRun([$("#prompt").value]));

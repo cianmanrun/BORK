@@ -5,12 +5,14 @@ import {
   check,
   validate,
   train,
+  trainingPlan,
+  parsePairs,
   infer,
   leaf,
 } from "./branch.mjs";
 import { onchain } from "./chain.mjs";
 import "./engine.js";
-let model, tok, mode;
+let model, tok, mode, manifest;
 const status = (text) => postMessage({ status: text });
 async function part(id, source) {
   if (source === "bitcoin") return onchain(id);
@@ -30,15 +32,20 @@ async function part(id, source) {
     }
   }
 }
-async function init(source) {
-  if (model && mode === source) return;
-  status("Verifying the foundation manifest…");
-  const raw = await part(MANIFEST, source);
-  check(
-    (await digest(raw)) === MANIFEST_HASH,
-    "Foundation manifest checksum mismatch.",
-  );
-  const manifest = JSON.parse(new TextDecoder().decode(raw));
+async function init(source, weights) {
+  if (mode !== source) {
+    model = tok = manifest = undefined;
+    mode = source;
+  }
+  if (!manifest) {
+    status("Verifying the foundation manifest...");
+    const raw = await part(MANIFEST, source);
+    check(
+      (await digest(raw)) === MANIFEST_HASH,
+      "Foundation manifest checksum mismatch.",
+    );
+    manifest = JSON.parse(new TextDecoder().decode(raw));
+  }
   let loaded = 0;
   async function file(name) {
     const entry = manifest.files.find((x) => x.name === name),
@@ -53,7 +60,7 @@ async function init(source) {
       out.set(bytes, pos);
       pos += bytes.length;
       loaded++;
-      status("Verified " + loaded + " model and tokenizer chunks…");
+      status("Verified " + loaded + " archive chunk(s).");
     }
     check(
       pos === entry.bytes && (await digest(out)) === entry.sha256,
@@ -61,15 +68,23 @@ async function init(source) {
     );
     return out;
   }
-  const nextModel = new Ordinance.Model(await file("model.ordw"));
-  const nextTokenizer = new Ordinance.Tokenizer(await file("tokenizer.ordt"));
-  model = nextModel;
-  tok = nextTokenizer;
-  mode = source;
+  tok ??= new Ordinance.Tokenizer(await file("tokenizer.ordt"));
+  if (weights) model ??= new Ordinance.Model(await file("model.ordw"));
 }
 self.onmessage = async ({ data }) => {
   try {
-    await init(data.source || "mirror");
+    const source = data.source || "mirror";
+    if (data.kind === "preview" || data.kind === "train") {
+      const examples = parsePairs(data.text);
+      await init(source, false);
+      const { report } = trainingPlan(tok, examples);
+      if (data.kind === "preview") {
+        postMessage({ result: report });
+        return;
+      }
+      check(!report.errors.length, report.errors[0]);
+    }
+    await init(source, true);
     let result;
     if (data.kind === "train")
       result = await train(
