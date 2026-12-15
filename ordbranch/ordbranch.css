@@ -507,37 +507,36 @@ details p {
   fill: var(--sub);
 }
 #theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  width: 86px;
-  height: 26px;
+  appearance: none;
+  border: 0;
   padding: 0;
-  color: var(--text);
-  border-color: var(--line);
+  background: transparent;
+  font: inherit;
+  color: var(--link);
+  text-decoration: underline;
+  white-space: nowrap;
 }
 #theme-toggle:hover {
-  color: var(--link);
-  border-color: var(--brand);
+  color: var(--link-hover);
 }
-#theme-toggle .sun,
-[data-theme="dark"] #theme-toggle .moon {
+#theme-toggle .to-light,
+[data-theme="dark"] #theme-toggle .to-dark {
   display: none;
 }
-[data-theme="dark"] #theme-toggle .sun {
-  display: block;
+[data-theme="dark"] #theme-toggle .to-light {
+  display: inline;
 }
 @media (max-width: 760px) {
   #theme-toggle {
     position: absolute;
-    top: 4px;
+    top: 6px;
     right: 10px;
+    min-height: 24px;
   }
   #jump-index {
-    right: 102px;
+    right: 74px;
   }
   .hdr-left {
-    padding-right: 158px;
+    padding-right: 132px;
   }
 }
