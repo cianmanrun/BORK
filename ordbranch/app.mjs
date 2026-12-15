@@ -24,6 +24,10 @@ import {
 } from "./research.mjs";
 const $ = (s) => document.querySelector(s),
   main = $("#main");
+const pumpLink = $("#official-pump");
+const officialMint = pumpLink.dataset.mint.trim();
+if (officialMint)
+  pumpLink.href = "https://pump.fun/coin/" + encodeURIComponent(officialMint);
 const esc = (x) =>
   String(x ?? "").replace(
     /[&<>"']/g,
@@ -137,7 +141,7 @@ function card(b) {
   );
 }
 function home() {
-  return researchHome(versions, demo);
+  return researchHome(versions, demo, officialMint);
 }
 function library() {
   return (

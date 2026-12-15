@@ -29,9 +29,6 @@ body {
   gap: 10px;
   line-height: 16px;
 }
-.project-identifiers code {
-  margin-left: 3px;
-}
 .official-x {
   display: inline-flex;
   align-items: center;

@@ -131,7 +131,7 @@ function chart() {
 }
 const abstract =
   "OrdBranch studies how a language model stored in Bitcoin inscriptions can acquire independently reproducible branches. A reader reconstructs the original Brok weights and tokenizer, supplies a set of prompt–answer pairs, and fits new output weights locally. A branch records its parent, its training-set fingerprint and the weight changes needed to reconstruct it. An experiment can then be exported with both model versions and their generated token sequences. Another reader can repeat the run in a fresh browser and check the result.";
-export function researchHome(versions, demo) {
+export function researchHome(versions, demo, officialMint) {
   const b = versions.get(demo);
   const groups = index.groups.map((g) => {
     const items = index.pieces.filter((p) => p.group === g.id);
@@ -198,6 +198,7 @@ export function researchHome(versions, demo) {
           " · " +
           route("publish", "Publish an adapter"),
       ],
+      ["CA", code(officialMint || "TBA")],
     ]
       .map(
         ([k, v]) =>
