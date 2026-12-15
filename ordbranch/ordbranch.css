@@ -3,8 +3,12 @@
   --text: #231f20;
   --sub: #4a4546;
   --line: #e6e2da;
-  --wash: #fff6dd;
-  --gold: #bf8612;
+  --btc-orange: #f7931a;
+  --link: #a44608;
+  --link-hover: #773306;
+  --wash: #fff6ed;
+  --orange-fill: #ffe3c5;
+  --action-border: #b75a15;
 }
 body {
   font-family: Arimo, Arial, Helvetica, sans-serif;
@@ -48,7 +52,7 @@ body {
 }
 .side a[aria-current="page"],
 .hdr-nav a[aria-current="page"] {
-  color: #694a09;
+  color: var(--link-hover);
   font-weight: 700;
 }
 .front-main,
@@ -71,7 +75,7 @@ button:focus-visible,
 select:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #9f6d05;
+  outline: 2px solid var(--action-border);
   outline-offset: 2px;
 }
 .titleblock {
@@ -81,6 +85,10 @@ textarea:focus-visible {
 }
 .titleblock .square {
   overflow: hidden;
+}
+#official-ca a,
+#official-ca a:visited {
+  color: #896100;
 }
 .fields .r {
   height: auto;
@@ -240,7 +248,7 @@ button {
     sans-serif;
   color: var(--text);
   background: #fff;
-  border: 1px solid #bc9351;
+  border: 1px solid var(--action-border);
   border-radius: 2px;
   padding: 3px 8px;
 }
@@ -251,7 +259,7 @@ a.btn:visited {
   text-decoration: none;
 }
 .hot {
-  background: #ffedb8;
+  background: var(--btc-orange);
 }
 .btn:hover,
 button:hover {
@@ -297,7 +305,7 @@ textarea {
 }
 pre.result,
 pre#command {
-  background: #ffedb8;
+  background: var(--orange-fill);
   white-space: pre-wrap;
   padding: 7px;
   border: 1px solid var(--line);
@@ -309,7 +317,7 @@ pre.result {
 .status,
 #file-result {
   overflow-wrap: anywhere;
-  color: #674800;
+  color: var(--link-hover);
   margin: 6px 0;
   font-weight: bold;
 }
@@ -372,7 +380,7 @@ details p {
     width: auto;
     position: static;
     border-left: 0;
-    border-top: 1px solid #f4b728;
+    border-top: 1px solid var(--btc-orange);
     margin: 8px 10px 16px;
     height: auto;
     overflow: visible;
