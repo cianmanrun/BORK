@@ -4,6 +4,15 @@ A browser-based studio for a Bitcoin-inscribed language model. Open the [live wo
 
 ## Use the workspace
 
+The homepage mint and the pump.fun link read the same public configuration from the
+`token-config` branch. A maintainer with repository write access can run
+`python scripts/update_official_mint.py MINT` or pass `TBA` to clear it. The
+writer uses the authenticated GitHub CLI and a file-version check. Updating this
+branch does not trigger the Pages workflow. The read-only API in `token-feed`
+looks up the current Git ref and reads the JSON by immutable commit ID. It needs
+no GitHub credential. Visible tabs apply newer revisions without reloading and
+catch up when reopened.
+
 The home page includes a 16-section reading index. The working paper explains the experiment, the inscription register links all 65 foundation pieces, and the release catalog provides all 44 named files. The verification page compares a local file against its published SHA-256 and can reconstruct the original model and tokenizer. The 14 archived source texts retain the titles, dates and authors listed in their original headers.
 
 - **Library** lists the original Brok v0.1 foundation, the bundled Script arithmetic example and locally saved branches. Restore a confirmed inscription by ID or import an exported JSON file.

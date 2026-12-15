@@ -15,6 +15,7 @@ import {
 import { inscription } from "./chain.mjs";
 import { publication, resolvePublication } from "./publication.mjs";
 import { put, readAll } from "./store.mjs";
+import { watchOfficialMint } from "./token-config.mjs";
 import {
   loadResearch,
   researchHome,
@@ -25,9 +26,26 @@ import {
 const $ = (s) => document.querySelector(s),
   main = $("#main");
 const pumpLink = $("#official-pump");
-const officialMint = pumpLink.dataset.mint.trim();
-if (officialMint)
-  pumpLink.href = "https://pump.fun/coin/" + encodeURIComponent(officialMint);
+let officialMint = "";
+function showOfficialMint() {
+  pumpLink.href = officialMint
+    ? "https://pump.fun/coin/" + officialMint
+    : "https://pump.fun/";
+  const field = $("#official-ca");
+  if (!field) return;
+  const value = document.createElement("code");
+  value.textContent = officialMint || "TBA";
+  if (!officialMint) {
+    field.replaceChildren(value);
+    return;
+  }
+  const link = document.createElement("a");
+  link.href = pumpLink.href;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.append(value);
+  field.replaceChildren(link);
+}
 const esc = (x) =>
   String(x ?? "").replace(
     /[&<>"']/g,
@@ -141,7 +159,7 @@ function card(b) {
   );
 }
 function home() {
-  return researchHome(versions, demo, officialMint, pumpLink.href);
+  return researchHome(versions, demo);
 }
 function library() {
   return (
@@ -811,6 +829,7 @@ function render() {
         : route.charAt(0).toUpperCase() + route.slice(1))
     : "OrdBranch";
   main.innerHTML = page(id);
+  showOfficialMint();
   main.className = route ? "main" : "front-main";
   $("#doc-side").innerHTML = sidebar(route, versions);
   document.querySelector(".body").scrollTop = 0;
@@ -828,6 +847,10 @@ function render() {
   wire(route, id, expected);
 }
 async function start() {
+  watchOfficialMint((mint) => {
+    officialMint = mint;
+    showOfficialMint();
+  });
   document.getElementById("jump-index").onclick = () => {
     const first = document.querySelector("#doc-side a");
     if (first) {
