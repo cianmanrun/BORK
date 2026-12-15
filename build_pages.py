@@ -1,5 +1,7 @@
 """Build a GitHub Pages project site from the unmodified local archive."""
 import argparse
+import hashlib
+import json
 import re
 import shutil
 from pathlib import Path
@@ -65,8 +67,26 @@ def build(out, url):
     studio = Path(__file__).resolve().parent / "ordbranch"
     for name in ("index.html", "app.mjs", "branch.mjs", "chain.mjs", "store.mjs", "publication.mjs",
                  "worker.js", "wallet.js", "wallet.js.LEGAL.txt", "script-branch.json", "ordbranch.css",
-                 "mark.jpg", "icon.png", "geist.woff2", "FONT-LICENSE.txt"):
+                 "mark.jpg", "icon.png", "research.mjs", "document.css"):
         shutil.copyfile(studio / name, out / name)
+    if (studio / "type").is_dir():
+        shutil.copytree(studio / "type", out / "type", dirs_exist_ok=True)
+    release = studio.parent / "release"
+    corpus = []
+    for entry in json.loads((release / "manifest.json").read_bytes())["files"]:
+        name = entry["name"]
+        data = (release / name).read_bytes()
+        if hashlib.sha256(data).hexdigest() != entry["sha256"]:
+            raise ValueError(f"Unexpected bytes in release file {name}")
+        target = out / "release-files" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        if entry["role"] == "canon":
+            lines = data.decode("utf-8").splitlines()
+            header = dict(line.split(": ", 1) for line in lines[:4] if ": " in line)
+            corpus.append({"name": name, "bytes": len(data), "title": header["Title"],
+                           "author": header["Author"], "date": header["Date"]})
+    write("canon-index.json", json.dumps(corpus, ensure_ascii=False))
     shutil.copyfile(studio.parent / "preview.png", out / "preview.png")
     write("index.html", (out / "index.html").read_text("utf-8").replace(
         'content="./preview.png"', 'content="' + base + '/preview.png"'))

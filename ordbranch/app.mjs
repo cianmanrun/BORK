@@ -15,6 +15,13 @@ import {
 import { inscription } from "./chain.mjs";
 import { publication, resolvePublication } from "./publication.mjs";
 import { put, readAll } from "./store.mjs";
+import {
+  loadResearch,
+  researchHome,
+  researchPage,
+  sidebar,
+  verifyFile,
+} from "./research.mjs";
 const $ = (s) => document.querySelector(s),
   main = $("#main");
 const esc = (x) =>
@@ -67,7 +74,6 @@ const details = (pairs) =>
   "</dl>";
 const state =
   '<p id="message" class="status" role="status" aria-live="polite"></p>';
-const homeHero = main.innerHTML;
 $(".skip").onclick = (event) => {
   event.preventDefault();
   main.focus();
@@ -131,12 +137,7 @@ function card(b) {
   );
 }
 function home() {
-  return (
-    homeHero +
-    '<dl class="stats"><div><dt>Foundation parameters</dt><dd>15.7 million</dd></div><div><dt>Weight format</dt><dd>ORDW v2</dd></div><div><dt>Execution</dt><dd>Your device</dd></div></dl><section class="band"><div class="section-head"><h2>Model library</h2><a href="#/library">View all</a></div><div class="grid">' +
-    [base, versions.get(demo)].filter(Boolean).map(card).join("") +
-    "</div></section>"
-  );
+  return researchHome(versions, demo);
 }
 function library() {
   return (
@@ -607,6 +608,42 @@ function handle(fn) {
   };
 }
 function wire(route, id, expected) {
+  if (route === "verify") {
+    let fileCheck = 0;
+    $("#verify-file").onchange = async (e) => {
+      const result = $("#file-result");
+      const current = ++fileCheck;
+      result.textContent = "Checking file…";
+      let verdict;
+      try {
+        verdict = await verifyFile(
+          e.target.files[0],
+          $("#verify-select").value,
+        );
+      } catch (err) {
+        verdict = err.message;
+      }
+      if (current === fileCheck) result.textContent = verdict;
+    };
+    $("#verify-select").onchange = () => {
+      fileCheck++;
+      $("#verify-file").value = "";
+      $("#file-result").textContent = "";
+    };
+    $("#verify-model").onclick = handle(async () => {
+      const result = await run({
+        kind: "verify",
+        source: $("#verify-source").value,
+      });
+      message(
+        "Verified " +
+          result.parameters.toLocaleString("en-US") +
+          " parameters and a " +
+          result.context +
+          "-token context.",
+      );
+    });
+  }
   if ($("[data-cancel]")) $("[data-cancel]").onclick = () => stopJob?.();
   if (route === "studio")
     $("#train").onsubmit = handle(async () => {
@@ -760,7 +797,9 @@ function render() {
       state +
       btn("Open library", "library"),
   };
-  const page = Object.hasOwn(pages, route) ? pages[route] : missing;
+  const page = Object.hasOwn(pages, route)
+    ? pages[route]
+    : () => researchPage(route, id, versions, demo) ?? missing();
   document.title = route
     ? "OrdBranch · " +
       (route === "model" && versions.has(id)
@@ -768,6 +807,9 @@ function render() {
         : route.charAt(0).toUpperCase() + route.slice(1))
     : "OrdBranch";
   main.innerHTML = page(id);
+  main.className = route ? "main" : "front-main";
+  $("#doc-side").innerHTML = sidebar(route, versions);
+  document.querySelector(".body").scrollTop = 0;
   if (storageWarning)
     main.insertAdjacentHTML(
       "beforeend",
@@ -782,6 +824,14 @@ function render() {
   wire(route, id, expected);
 }
 async function start() {
+  document.getElementById("jump-index").onclick = () => {
+    const first = document.querySelector("#doc-side a");
+    if (first) {
+      first.focus({ preventScroll: true });
+      first.scrollIntoView({ block: "start" });
+    }
+  };
+  await loadResearch();
   const r = await fetch("./script-branch.json");
   check(r.ok, "Bundled branch unavailable.");
   const example = await validate(await r.json());
