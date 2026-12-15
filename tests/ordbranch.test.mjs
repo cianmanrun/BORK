@@ -16,6 +16,7 @@ import {
   holdout,
   parsePairs,
   parseTestSet,
+  branchDifference,
 } from "../ordbranch/branch.mjs";
 import { envelopes } from "../ordbranch/chain.mjs";
 import { publication, resolvePublication } from "../ordbranch/publication.mjs";
@@ -139,4 +140,38 @@ test("custom evaluation sets preserve reference text and reject ambiguous inputs
   ]) {
     assert.throws(() => parseTestSet(input));
   }
+});
+
+test("branch differences use layer fingerprints and preserve the order on both sides", () => {
+  const start = foundation(),
+    l = { id: "p", name: "Shared" },
+    a = { id: "a", name: "Twin" },
+    b = { id: "b", name: "Twin" },
+    c = { id: "c", name: "Last" };
+  const path = (...layers) => ({ ...start, layers });
+  assert.deepEqual(branchDifference(path(l, a), path(l, b, c)), {
+    ancestor: "p",
+    left: [a],
+    right: [b, c],
+  });
+  assert.deepEqual(branchDifference(start, path(l, a)), {
+    ancestor: ROOT,
+    left: [],
+    right: [l, a],
+  });
+  assert.deepEqual(branchDifference(path(l, a), path(l)), {
+    ancestor: "p",
+    left: [a],
+    right: [],
+  });
+  assert.deepEqual(branchDifference(path(l), path(l)), {
+    ancestor: "p",
+    left: [],
+    right: [],
+  });
+  assert.deepEqual(branchDifference(path(a), path(b)), {
+    ancestor: ROOT,
+    left: [a],
+    right: [b],
+  });
 });

@@ -60,6 +60,7 @@ export const contents = [
   ["lineage", "Version lineage"],
   ["corpus", "Training canon"],
   ["library", "Model library"],
+  ["diff", "Branch differences"],
   ["studio", "Branch studio"],
   ["compare", "Compare & replay"],
   ["publish", "Publish on Bitcoin"],
@@ -558,7 +559,8 @@ export function researchPage(key, id, versions, demo) {
           }),
         ) +
         p(
-          route("library", "Restore another lineage") +
+          route("diff", "Inspect branch differences") + " \u00b7 " +
+            route("library", "Restore another lineage") +
             " · " +
             route("studio", "Train a child version"),
         )

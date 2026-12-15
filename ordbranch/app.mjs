@@ -12,6 +12,7 @@ import {
   scriptAnswer,
   parsePairs,
   parseTestSet,
+  branchDifference,
 } from "./branch.mjs";
 import { inscription } from "./chain.mjs";
 import { publication, resolvePublication } from "./publication.mjs";
@@ -162,6 +163,105 @@ function card(b) {
 function home() {
   return researchHome(versions, demo);
 }
+function libraryMatches(query = "") {
+  const q = query.trim().toLowerCase();
+  return [...versions.values()].filter(
+    (b) => branchName(b).toLowerCase().includes(q) || leaf(b).includes(q),
+  );
+}
+function libraryCount(n) {
+  return n + (n === 1 ? " version" : " versions") + " in view";
+}
+function diffSide(title, branch, layers) {
+  const name = esc(branchName(branch));
+  const heading =
+    '<section class="card"><h2>' + title + " &middot; " + name + "</h2>";
+  if (!layers.length)
+    return (
+      heading +
+      "<p>No additional layers after the common ancestor.</p></section>"
+    );
+  return (
+    heading +
+    layers
+      .map(
+        (l) =>
+          '<div class="row"><h3><a href="#/model/' +
+          l.id +
+          '">' +
+          esc(l.name) +
+          "</a></h3>" +
+          details([
+            ["Training examples", l.examples],
+            ["Output weight rows", l.rows.length],
+            [
+              "Numeric rules fitted",
+              l.numeric?.map(([opcode]) => esc(opcode)).join(", ") || "None",
+            ],
+          ]) +
+          "</div>",
+      )
+      .join("") +
+    "</section>"
+  );
+}
+function diffResult(a, b) {
+  const { ancestor, left, right } = branchDifference(a, b);
+  const relation =
+    leaf(a) === leaf(b)
+      ? "Both selections are the same version."
+      : !left.length
+        ? "Version B descends from Version A."
+        : !right.length
+          ? "Version A descends from Version B."
+          : "These versions diverge after their common ancestor.";
+  return (
+    "<p>" +
+    relation +
+    "</p>" +
+    details([
+      [
+        "Closest common ancestor",
+        '<a href="#/model/' +
+          ancestor +
+          '">' +
+          esc(branchName(versions.get(ancestor))) +
+          "</a> <code>" +
+          short(ancestor) +
+          "</code>",
+      ],
+    ]) +
+    '<div class="grid">' +
+    diffSide("Version A", a, left) +
+    diffSide("Version B", b, right) +
+    "</div>" +
+    (leaf(a) === leaf(b)
+      ? ""
+      : '<div class="actions">' +
+        btn("Test these versions", "compare/" + leaf(a) + "/" + leaf(b), true) +
+        "</div>")
+  );
+}
+function diffPage(left, right) {
+  if ((left && !versions.has(left)) || (right && !versions.has(right)))
+    return missing();
+  const a = versions.get(left || ROOT),
+    b = versions.get(right || chosen || demo);
+  return (
+    label(
+      "Model library",
+      "Branch differences.",
+      "Choose two versions to see where their histories separate and what each added.",
+    ) +
+    '<div class="grid"><label>Version A' +
+    select("diff-left", leaf(a)) +
+    "</label><label>Version B" +
+    select("diff-right", leaf(b)) +
+    '</label></div><section id="diff-result" aria-live="polite">' +
+    diffResult(a, b) +
+    "</section>"
+  );
+}
 function library() {
   return (
     label(
@@ -169,8 +269,13 @@ function library() {
       "Explore the lineage.",
       "Inspect the foundation, open a trained branch or restore a version published by someone else.",
     ) +
-    '<div class="grid">' +
-    Array.from(versions.values(), card).join("") +
+    '<div class="actions">' +
+    btn("Inspect branch differences", "diff") +
+    '</div><label>Find a version<input type="search" id="library-query" placeholder="Name or fingerprint" autocomplete="off"></label>' +
+    '<p class="note" id="library-count" role="status">' +
+    libraryCount(versions.size) +
+    '</p><div id="library-results" class="grid">' +
+    libraryMatches().map(card).join("") +
     '</div><section class="band"><h2>Restore a branch</h2><div class="split"><div class="card"><form id="restore"><label>Bitcoin inscription ID<input id="inscription" required placeholder="Transaction ID followed by i0"></label><button>Read inscription</button></form></div><div class="card"><label>Portable branch package<input type="file" id="import" accept=".json,application/json"></label><p class="note">Imports are checked against the foundation and every parent fingerprint.</p></div></div>' +
     state +
     "</section>"
@@ -229,6 +334,10 @@ function modelPage(id) {
     '<div class="actions">' +
     btn("Fork this model", "studio/" + id, true) +
     btn("Compare", "compare/" + id) +
+    btn(
+      "Inspect branch differences",
+      id === ROOT ? "diff" : "diff/" + b.layers.at(-1).parent + "/" + id,
+    ) +
     '</div></section><section class="card"><h2>Lineage</h2>' +
     [
       base,
@@ -279,7 +388,8 @@ function studio(id) {
     '<p class="note">The starter pairs teach examples of Bitcoin Script arithmetic. Generalization is measured separately in Compare.</p></aside></div>'
   );
 }
-function compare(id) {
+function compare(id, other) {
+  if (other && (!versions.has(id) || !versions.has(other))) return missing();
   return (
     label(
       "Inference lab",
@@ -289,12 +399,14 @@ function compare(id) {
     '<form id="compare" class="card"><div class="grid"><label>Version A' +
     select(
       "left",
-      id && versions.get(id)?.layers.length
-        ? versions.get(id).layers.at(-1).parent
-        : ROOT,
+      other
+        ? id
+        : id && versions.get(id)?.layers.length
+          ? versions.get(id).layers.at(-1).parent
+          : ROOT,
     ) +
     "</label><label>Version B" +
-    select("right", id || chosen || demo) +
+    select("right", other || id || chosen || demo) +
     '</label></div><label>Prompt<input id="prompt" maxlength="400" value="OP_2 OP_3 OP_ADD" required></label><details><summary>Runner settings</summary>' +
     sourceControl +
     '<p>Greedy decoding · first 12 output tokens · frozen ORDW v2 foundation.</p></details><div class="actions"><button class="hot">Run comparison</button><button type="button" id="benchmark">Run four test prompts</button><button type="button" data-cancel hidden>Cancel</button></div>' +
@@ -810,7 +922,7 @@ function wire(route, id, expected) {
         '<button type="button" id="download-new">Download package</button></div>';
       $("#download-new").onclick = () => blobDownload(filename(b), b);
     });
-  if (route === "compare") {
+  if (route === "compare" && $("#compare")) {
     $("#compare").onsubmit = handle(() => compareRun([$("#prompt").value]));
     $("#run-test-set").onclick = handle(() => {
       const pairs = parseTestSet($("#test-pairs").value);
@@ -832,7 +944,26 @@ function wire(route, id, expected) {
       await compareRun(r.prompts, r);
     });
   }
+  if (route === "diff" && $("#diff-result")) {
+    const refresh = () => {
+      const a = $("#diff-left").value,
+        b = $("#diff-right").value;
+      $("#diff-result").innerHTML = diffResult(
+        versions.get(a),
+        versions.get(b),
+      );
+      history.replaceState(null, "", "#/diff/" + a + "/" + b);
+    };
+    $("#diff-left").onchange = $("#diff-right").onchange = refresh;
+  }
   if (route === "library") {
+    $("#library-query").oninput = (e) => {
+      const found = libraryMatches(e.target.value);
+      $("#library-results").innerHTML = found.length
+        ? found.map(card).join("")
+        : "<p>No versions match this search.</p>";
+      $("#library-count").textContent = libraryCount(found.length);
+    };
     $("#restore").onsubmit = handle(() =>
       restore($("#inscription").value.trim().toLowerCase()),
     );
@@ -924,6 +1055,7 @@ function render() {
   const pages = {
     "": home,
     library,
+    diff: diffPage,
     studio,
     compare,
     publish: publishPage,
@@ -945,9 +1077,11 @@ function render() {
     ? "OrdBranch · " +
       (route === "model" && versions.has(id)
         ? branchName(versions.get(id))
-        : route.charAt(0).toUpperCase() + route.slice(1))
+        : route === "diff"
+          ? "Branch differences"
+          : route.charAt(0).toUpperCase() + route.slice(1))
     : "OrdBranch";
-  main.innerHTML = page(id);
+  main.innerHTML = page(id, expected);
   showOfficialMint();
   main.className = route ? "main" : "front-main";
   $("#doc-side").innerHTML = sidebar(route, versions);

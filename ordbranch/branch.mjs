@@ -28,6 +28,19 @@ export function leaf(bundle) {
   return bundle.layers.at(-1)?.id || ROOT;
 }
 export const foundation = () => ({ format: FORMAT, base: ROOT, layers: [] });
+export function branchDifference(a, b) {
+  let shared = 0;
+  while (
+    shared < Math.min(a.layers.length, b.layers.length) &&
+    a.layers[shared].id === b.layers[shared].id
+  )
+    shared++;
+  return {
+    ancestor: a.layers[shared - 1]?.id ?? ROOT,
+    left: a.layers.slice(shared),
+    right: b.layers.slice(shared),
+  };
+}
 function payload(layer) {
   return {
     parent: layer.parent,
